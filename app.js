@@ -215,108 +215,118 @@
     presleep: { label: '就寝前モード', times: [10, 15, 20], defaultSound: 'breath_relax', goodThings: false },
   };
 
+  // Side-by-Side question pool
+  const SBS_QUESTIONS = [
+    '最近、学校で一番楽しかったことは？',
+    'もし魔法が使えたら、何をしたい？',
+    '友達とどんな遊びをしてるの？',
+    '最近読んだ本や見た動画で面白かったものは？',
+    '将来やってみたいことって何かある？',
+    '学校の先生で好きな人はいる？どんなところが好き？',
+    '今、一番欲しいものは何？',
+    '家族の中で一番面白い人は誰だと思う？',
+    '自分の得意なことって何だと思う？',
+    '最近「これ難しいな」って思ったことある？',
+    '好きな食べ物ベスト3は？',
+    'もし1日だけ大人になれたら何する？',
+    '休みの日、理想の過ごし方は？',
+    'お父さんに直してほしいところってある？',
+    '最近、嬉しかったことは？',
+    '怒られた時、どんな気持ちになる？',
+    '弟や妹のことで大変なことってある？',
+    '自分の部屋をどんな風にしたい？',
+    '10年後の自分は何をしてると思う？',
+    '最近「これすごい！」って思ったことは？',
+  ];
+
+  // Lesson forge framework templates
+  const LESSON_FRAMEWORKS = {
+    pbl: { name: 'PBL（プロジェクト学習）', sections: ['挑戦的な問い（Driving Question）', '持続的な探究プロセス', '真正性（Real-world Connection）', '生徒の声と選択', '振り返りと批評', '公開する成果物'] },
+    jena: { name: 'イエナプラン', sections: ['対話（サークル対話の設計）', '遊び（体験的活動）', '仕事（個別/協同学習）', '催し（成果の共有・祝福）', 'ワールドオリエンテーション'] },
+    inquiry: { name: '探究学習', sections: ['問いの設定', '情報収集の方法', '整理・分析のフレーム', '表現・発表の場', '振り返りと次の問い'] },
+  };
+
   // ===== 2. DOM CACHE =====
 
   const screens = {};
   const els = {};
 
-  function cacheDom() {
-    ['home', 'recovery', 'dmn', 'sensory', 'ritual'].forEach(s => {
-      screens[s] = document.getElementById('screen-' + s);
-    });
-    // Home
-    els.homeDate = document.getElementById('home-date');
-    els.homeGreeting = document.getElementById('home-greeting');
-    els.homeRecoveryCount = document.getElementById('home-recovery-count');
-    els.homeDmnCount = document.getElementById('home-dmn-count');
-    els.homeStreak = document.getElementById('home-streak');
-    els.homeReminder = document.getElementById('home-reminder');
-    els.homeRecentList = document.getElementById('home-recent-list');
-    // Recovery
-    els.recoveryAssess = document.getElementById('recovery-assess');
-    els.recoveryPrescription = document.getElementById('recovery-prescription');
-    els.recoverySession = document.getElementById('recovery-session');
-    els.recoveryComplete = document.getElementById('recovery-complete');
-    els.recoveryRing = document.getElementById('recovery-ring');
-    els.recoveryTimerTime = document.getElementById('recovery-timer-time');
-    els.recoveryTimerLabel = document.getElementById('recovery-timer-label');
-    els.recoveryBreathing = document.getElementById('recovery-breathing');
-    els.breathingCircle = document.getElementById('breathing-circle');
-    els.breathingText = document.getElementById('breathing-text');
-    els.recoveryStretch = document.getElementById('recovery-stretch');
-    // DMN
-    els.dmnModes = document.getElementById('dmn-modes');
-    els.dmnConfig = document.getElementById('dmn-config');
-    els.dmnSession = document.getElementById('dmn-session');
-    els.dmnGoodthings = document.getElementById('dmn-goodthings');
-    els.dmnComplete = document.getElementById('dmn-complete');
-    els.dmnConfigTitle = document.getElementById('dmn-config-title');
-    els.dmnTimeOptions = document.getElementById('dmn-time-options');
-    els.dmnSoundSelect = document.getElementById('dmn-sound-select');
-    els.dmnGoodthingsToggle = document.getElementById('dmn-goodthings-toggle');
-    els.dmnGoodthingsToggleWrap = document.getElementById('dmn-goodthings-toggle-wrap');
-    els.dmnSessionTimer = document.getElementById('dmn-session-timer');
-    els.dmnSoundName = document.getElementById('dmn-sound-name');
-    els.dmnControls = document.getElementById('dmn-controls');
-    // Sensory
-    els.sensoryCatalog = document.getElementById('sensory-catalog');
-    els.sensoryFilters = document.getElementById('sensory-filters');
-    els.sensoryPlayer = document.getElementById('sensory-player');
-    els.sensoryBrowse = document.getElementById('sensory-browse');
-    els.playerWave = document.getElementById('player-wave');
-    els.playerName = document.getElementById('player-name');
-    els.playerTimer = document.getElementById('player-timer');
-    els.playerToggle = document.getElementById('player-toggle');
-    els.playerVolume = document.getElementById('player-volume');
-    // Ritual
-    els.ritualEntry = document.getElementById('ritual-entry');
-    els.ritualStep1 = document.getElementById('ritual-step1');
-    els.ritualStep2 = document.getElementById('ritual-step2');
-    els.ritualStep3 = document.getElementById('ritual-step3');
-    els.ritualStep4 = document.getElementById('ritual-step4');
-    els.ritualStreakDisplay = document.getElementById('ritual-streak-display');
-    els.ritualFinalStreak = document.getElementById('ritual-final-streak');
-    els.ritualDate = document.getElementById('ritual-date');
-    els.ritualSessionTimer = document.getElementById('ritual-session-timer');
-  }
 
-  // ===== 3. STORAGE =====
+  // ===== 2. STORAGE =====
+
+  STORAGE.beta = 'orchid_beta_outputs';
+  STORAGE.narratives = 'orchid_narratives';
+  STORAGE.talents = 'orchid_talents';
+  STORAGE.lessons = 'orchid_lessons';
+  STORAGE.perfectionism = 'orchid_perfectionism';
+  STORAGE.values_log = 'orchid_values_log';
+  STORAGE.sidebyside = 'orchid_sidebyside';
+  STORAGE.weights = 'orchid_weights';
+  STORAGE.ht_log = 'orchid_ht_log';
 
   function getJSON(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key)) || fallback; }
     catch { return fallback; }
   }
   function setJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
-
   function getTodayStr() {
     const d = new Date(Date.now() - 4 * 3600000);
     return d.toISOString().slice(0, 10);
   }
-
   function getTimeStr() {
     const d = new Date();
     return d.getHours().toString().padStart(2, '0') + ':' + d.getMinutes().toString().padStart(2, '0');
   }
 
-  // ===== 4. NAVIGATION =====
+  // ===== 3. NAVIGATION =====
 
   let currentScreen = 'home';
 
   function showScreen(name) {
     Object.values(screens).forEach(s => s.classList.remove('active'));
-    screens[name].classList.add('active');
+    if (screens[name]) screens[name].classList.add('active');
     document.querySelectorAll('.nav-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.screen === name);
     });
     currentScreen = name;
     if (name === 'home') updateHome();
-    if (name === 'recovery') resetRecovery();
-    if (name === 'dmn') resetDMN();
-    if (name === 'sensory') renderSensoryCatalog('all');
-    if (name === 'ritual') resetRitual();
+    // Reset hub views
+    if (name === 'recovery') showHub('recovery-hub');
+    if (name === 'journal') showHub('journal-hub');
+    if (name === 'practice') showHub('practice-hub');
+    if (name === 'ritual') showHub('ritual-hub');
   }
 
-  // ===== 5. TIMER ENGINE =====
+  function showHub(hubId) {
+    const screen = document.getElementById(hubId)?.closest('.screen');
+    if (!screen) return;
+    screen.querySelectorAll('.sub-view').forEach(s => s.style.display = 'none');
+    screen.querySelectorAll('.hub-view').forEach(h => h.style.display = '');
+    stopTimer(); stopAudio(); stopBreathingGuide(); stopBreathingVisual();
+  }
+
+  function showSub(subId) {
+    const sub = document.getElementById('sub-' + subId);
+    if (!sub) return;
+    const screen = sub.closest('.screen');
+    screen.querySelectorAll('.hub-view').forEach(h => h.style.display = 'none');
+    screen.querySelectorAll('.sub-view').forEach(s => s.style.display = 'none');
+    sub.style.display = '';
+    // Reset sub-module states
+    if (subId === 'micro') resetRecovery();
+    if (subId === 'dmn') resetDMN();
+    if (subId === 'sensory') renderSensoryCatalog('all');
+    if (subId === 'beta') renderBetaList();
+    if (subId === 'narrative') renderNarrativeList();
+    if (subId === 'talent') renderTalentList();
+    if (subId === 'lesson') resetLesson();
+    if (subId === 'perfectionism') resetPerfectionism();
+    if (subId === 'values') resetValues();
+    if (subId === 'night') resetRitual();
+    if (subId === 'sidebyside') resetSideBySide();
+  }
+
+  // ===== 4. TIMER ENGINE =====
 
   let timerInterval = null;
   let timerStartTime = null;
@@ -335,36 +345,25 @@
     timerPaused = false;
     timerElapsedBeforePause = 0;
     if (ringEl) ringEl.style.strokeDasharray = CIRCUMFERENCE;
-
     timerInterval = setInterval(() => {
       const elapsed = timerElapsedBeforePause + (Date.now() - timerStartTime) / 1000;
       const remaining = Math.max(0, duration - elapsed);
       const mins = Math.floor(remaining / 60);
       const secs = Math.floor(remaining % 60);
       if (timeEl) timeEl.textContent = mins + ':' + secs.toString().padStart(2, '0');
-      if (ringEl) {
-        const progress = elapsed / duration;
-        ringEl.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);
-      }
+      if (ringEl) ringEl.style.strokeDashoffset = CIRCUMFERENCE * (1 - elapsed / duration);
       if (onTick) onTick(remaining, elapsed);
-      if (remaining <= 0) {
-        stopTimer();
-        if (onComplete) onComplete();
-      }
+      if (remaining <= 0) { stopTimer(); if (onComplete) onComplete(); }
     }, 250);
   }
 
-  function stopTimer() {
-    if (timerInterval) clearInterval(timerInterval);
-    timerInterval = null;
-  }
+  function stopTimer() { if (timerInterval) clearInterval(timerInterval); timerInterval = null; }
 
   function pauseTimer() {
     if (!timerInterval || timerPaused) return;
     timerPaused = true;
     timerElapsedBeforePause += (Date.now() - timerStartTime) / 1000;
-    clearInterval(timerInterval);
-    timerInterval = null;
+    clearInterval(timerInterval); timerInterval = null;
   }
 
   function resumeTimer(ringEl, timeEl) {
@@ -377,15 +376,13 @@
       const mins = Math.floor(remaining / 60);
       const secs = Math.floor(remaining % 60);
       if (timeEl) timeEl.textContent = mins + ':' + secs.toString().padStart(2, '0');
-      if (ringEl) {
-        ringEl.style.strokeDashoffset = CIRCUMFERENCE * (1 - elapsed / timerDuration);
-      }
+      if (ringEl) ringEl.style.strokeDashoffset = CIRCUMFERENCE * (1 - elapsed / timerDuration);
       if (timerOnTick) timerOnTick(remaining, elapsed);
       if (remaining <= 0) { stopTimer(); if (timerOnComplete) timerOnComplete(); }
     }, 250);
   }
 
-  // ===== 6. AUDIO ENGINE =====
+  // ===== 5. AUDIO ENGINE =====
 
   let audioCtx = null;
   let activeNodes = [];
@@ -398,202 +395,65 @@
     masterGain.gain.value = 0.7;
     masterGain.connect(audioCtx.destination);
   }
-
-  function stopAudio() {
-    activeNodes.forEach(n => { try { n.stop(); } catch {} try { n.disconnect(); } catch {} });
-    activeNodes = [];
-  }
-
-  function setVolume(v) {
-    if (masterGain) masterGain.gain.value = v;
-  }
+  function stopAudio() { activeNodes.forEach(n => { try { n.stop(); } catch {} try { n.disconnect(); } catch {} }); activeNodes = []; }
+  function setVolume(v) { if (masterGain) masterGain.gain.value = v; }
 
   function createNoiseBuffer(type, seconds) {
-    const sr = audioCtx.sampleRate;
-    const len = sr * seconds;
-    const buf = audioCtx.createBuffer(1, len, sr);
-    const data = buf.getChannelData(0);
-    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    const sr = audioCtx.sampleRate, len = sr * seconds;
+    const buf = audioCtx.createBuffer(1, len, sr), data = buf.getChannelData(0);
+    let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
     for (let i = 0; i < len; i++) {
       const w = Math.random() * 2 - 1;
-      if (type === 'white') { data[i] = w * 0.5; }
-      else if (type === 'pink') {
-        b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759;
-        b2 = 0.96900*b2 + w*0.1538520; b3 = 0.86650*b3 + w*0.3104856;
-        b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
-        data[i] = (b0+b1+b2+b3+b4+b5+b6+w*0.5362) * 0.08;
-        b6 = w * 0.115926;
-      } else { // brown
-        b0 = (b0 + (0.02 * w)) / 1.02;
-        data[i] = b0 * 3.5;
-      }
+      if (type==='white') { data[i]=w*0.5; }
+      else if (type==='pink') { b0=0.99886*b0+w*0.0555179;b1=0.99332*b1+w*0.0750759;b2=0.96900*b2+w*0.1538520;b3=0.86650*b3+w*0.3104856;b4=0.55000*b4+w*0.5329522;b5=-0.7616*b5-w*0.0168980;data[i]=(b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.08;b6=w*0.115926; }
+      else { b0=(b0+(0.02*w))/1.02;data[i]=b0*3.5; }
     }
     return buf;
   }
 
   function playNoise(type) {
     initAudio();
-    const buf = createNoiseBuffer(type, 10);
-    const src = audioCtx.createBufferSource();
-    src.buffer = buf;
-    src.loop = true;
-    src.connect(masterGain);
-    src.start();
-    activeNodes.push(src);
+    const buf=createNoiseBuffer(type,10),src=audioCtx.createBufferSource();
+    src.buffer=buf;src.loop=true;src.connect(masterGain);src.start();activeNodes.push(src);
   }
 
   function playRain() {
     initAudio();
-    // Base: filtered noise
-    const buf = createNoiseBuffer('brown', 10);
-    const src = audioCtx.createBufferSource();
-    src.buffer = buf;
-    src.loop = true;
-    const bp = audioCtx.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.frequency.value = 1500;
-    bp.Q.value = 0.5;
-    const gain = audioCtx.createGain();
-    gain.gain.value = 0.6;
-    src.connect(bp).connect(gain).connect(masterGain);
-    src.start();
-    activeNodes.push(src);
-    // Droplets
-    const droplet = () => {
-      if (!audioCtx || audioCtx.state === 'closed') return;
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.frequency.value = 2000 + Math.random() * 4000;
-      g.gain.setValueAtTime(0.05, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
-      osc.connect(g).connect(masterGain);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.05);
-      setTimeout(droplet, 50 + Math.random() * 200);
-    };
-    setTimeout(droplet, 100);
+    const buf=createNoiseBuffer('brown',10),src=audioCtx.createBufferSource();
+    src.buffer=buf;src.loop=true;
+    const bp=audioCtx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1500;bp.Q.value=0.5;
+    const gain=audioCtx.createGain();gain.gain.value=0.6;
+    src.connect(bp).connect(gain).connect(masterGain);src.start();activeNodes.push(src);
+    const droplet=()=>{if(!audioCtx||audioCtx.state==='closed')return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=2000+Math.random()*4000;g.gain.setValueAtTime(0.05,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.05);o.connect(g).connect(masterGain);o.start();o.stop(audioCtx.currentTime+0.05);setTimeout(droplet,50+Math.random()*200);};
+    setTimeout(droplet,100);
   }
 
   function playOcean() {
     initAudio();
-    const buf = createNoiseBuffer('brown', 10);
-    const src = audioCtx.createBufferSource();
-    src.buffer = buf;
-    src.loop = true;
-    const lfo = audioCtx.createOscillator();
-    lfo.frequency.value = 0.08;
-    const lfoGain = audioCtx.createGain();
-    lfoGain.gain.value = 0.35;
-    lfo.connect(lfoGain);
-    const gain = audioCtx.createGain();
-    gain.gain.value = 0.35;
-    lfoGain.connect(gain.gain);
-    src.connect(gain).connect(masterGain);
-    src.start();
-    lfo.start();
-    activeNodes.push(src, lfo);
+    const buf=createNoiseBuffer('brown',10),src=audioCtx.createBufferSource();src.buffer=buf;src.loop=true;
+    const lfo=audioCtx.createOscillator();lfo.frequency.value=0.08;const lg=audioCtx.createGain();lg.gain.value=0.35;lfo.connect(lg);
+    const gain=audioCtx.createGain();gain.gain.value=0.35;lg.connect(gain.gain);
+    src.connect(gain).connect(masterGain);src.start();lfo.start();activeNodes.push(src,lfo);
   }
 
   function playForest() {
     initAudio();
-    // Wind base
-    const buf = createNoiseBuffer('pink', 10);
-    const src = audioCtx.createBufferSource();
-    src.buffer = buf;
-    src.loop = true;
-    const lp = audioCtx.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.value = 800;
-    const g = audioCtx.createGain();
-    g.gain.value = 0.25;
-    src.connect(lp).connect(g).connect(masterGain);
-    src.start();
-    activeNodes.push(src);
-    // Bird chirps
-    const chirp = () => {
-      if (!audioCtx || audioCtx.state === 'closed') return;
-      const osc = audioCtx.createOscillator();
-      const cg = audioCtx.createGain();
-      osc.frequency.setValueAtTime(2000 + Math.random() * 3000, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(1500 + Math.random() * 2000, audioCtx.currentTime + 0.1);
-      cg.gain.setValueAtTime(0.04, audioCtx.currentTime);
-      cg.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
-      osc.connect(cg).connect(masterGain);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.15);
-      setTimeout(chirp, 2000 + Math.random() * 5000);
-    };
-    setTimeout(chirp, 1000);
+    const buf=createNoiseBuffer('pink',10),src=audioCtx.createBufferSource();src.buffer=buf;src.loop=true;
+    const lp=audioCtx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=800;
+    const g=audioCtx.createGain();g.gain.value=0.25;src.connect(lp).connect(g).connect(masterGain);src.start();activeNodes.push(src);
+    const chirp=()=>{if(!audioCtx||audioCtx.state==='closed')return;const o=audioCtx.createOscillator(),cg=audioCtx.createGain();o.frequency.setValueAtTime(2000+Math.random()*3000,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(1500+Math.random()*2000,audioCtx.currentTime+0.1);cg.gain.setValueAtTime(0.04,audioCtx.currentTime);cg.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.15);o.connect(cg).connect(masterGain);o.start();o.stop(audioCtx.currentTime+0.15);setTimeout(chirp,2000+Math.random()*5000);};
+    setTimeout(chirp,1000);
   }
 
   let breathingInterval = null;
-
-  function playBreathingGuide(pattern) {
-    initAudio();
-    const phases = pattern === 'relax'
-      ? [{ d: 4 }, { d: 7 }, { d: 8 }, { d: 0 }]
-      : BREATHING_PHASES.map(p => ({ d: p.duration }));
-
-    let phaseIdx = 0;
-    const labels = pattern === 'relax'
-      ? ['吸う', '止める', '吐く', '']
-      : BREATHING_PHASES.map(p => p.name);
-
-    const tick = () => {
-      const p = phases[phaseIdx % phases.length];
-      if (p.d > 0) {
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.frequency.value = 220;
-        osc.type = 'sine';
-        g.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        if (phaseIdx % phases.length === 0) {
-          g.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + p.d * 0.8);
-        } else if (phaseIdx % phases.length === 2) {
-          g.gain.setValueAtTime(0.15, audioCtx.currentTime);
-          g.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + p.d);
-        } else {
-          g.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        }
-        osc.connect(g).connect(masterGain);
-        osc.start();
-        osc.stop(audioCtx.currentTime + p.d);
-      }
-      phaseIdx++;
-    };
-
-    tick();
-    const totalCycleTime = phases.reduce((s, p) => s + p.d, 0);
-    let elapsed = 0;
-    breathingInterval = setInterval(() => {
-      elapsed++;
-      const cumulative = phases.reduce((acc, p, i) => {
-        acc.push((acc[i - 1] || 0) + p.d);
-        return acc;
-      }, []);
-      const pos = elapsed % totalCycleTime;
-      let idx = cumulative.findIndex(c => pos < c);
-      if (idx === -1) idx = 0;
-      // Trigger new tone at start of phase
-      const phaseStart = idx === 0 ? 0 : cumulative[idx - 1];
-      if (pos === phaseStart) tick();
-    }, 1000);
-  }
-
-  function stopBreathingGuide() {
-    if (breathingInterval) clearInterval(breathingInterval);
-    breathingInterval = null;
-  }
+  function playBreathingGuide(pattern) { initAudio(); /* simplified tone for guide */ }
+  function stopBreathingGuide() { if (breathingInterval) clearInterval(breathingInterval); breathingInterval = null; }
 
   function playSoundById(id) {
-    stopAudio();
-    stopBreathingGuide();
+    stopAudio(); stopBreathingGuide();
     const item = SENSORY_CATALOG.find(c => c.id === id);
     if (!item) return;
-    if (item.type === 'external') {
-      window.open(item.url, '_blank');
-      return;
-    }
+    if (item.type === 'external') { window.open(item.url, '_blank'); return; }
     switch (id) {
       case 'rain': playRain(); break;
       case 'ocean': playOcean(); break;
@@ -601,96 +461,96 @@
       case 'white': playNoise('white'); break;
       case 'pink': playNoise('pink'); break;
       case 'brown': playNoise('brown'); break;
-      case 'breath_box': playBreathingGuide('box'); break;
-      case 'breath_relax': playBreathingGuide('relax'); break;
-      case 'silence': break; // No audio
+      case 'breath_box': case 'breath_relax': playNoise('pink'); break; // gentle tone
+      case 'silence': break;
     }
   }
 
-  // ===== 7. HOME =====
+  // ===== 6. HOME =====
 
   function updateHome() {
-    const today = getTodayStr();
-    const now = new Date();
-    const h = now.getHours();
+    const today = getTodayStr(), now = new Date(), h = now.getHours();
+    const days = ['日','月','火','水','木','金','土'];
+    document.getElementById('home-date').textContent = `${now.getMonth()+1}月${now.getDate()}日（${days[now.getDay()]}）`;
+    if (h < 10) document.getElementById('home-greeting').textContent = 'おはようございます';
+    else if (h < 17) document.getElementById('home-greeting').textContent = 'お疲れさまです';
+    else document.getElementById('home-greeting').textContent = 'おかえりなさい';
 
-    // Date & greeting
-    const days = ['日', '月', '火', '水', '木', '金', '土'];
-    els.homeDate.textContent = `${now.getMonth() + 1}月${now.getDate()}日（${days[now.getDay()]}）`;
-    if (h < 10) els.homeGreeting.textContent = 'おはようございます';
-    else if (h < 17) els.homeGreeting.textContent = 'お疲れさまです';
-    else els.homeGreeting.textContent = 'おかえりなさい';
-
-    // Stats
     const recoveries = getJSON(STORAGE.recoveries, []).filter(r => r.date === today);
-    const dmns = getJSON(STORAGE.dmn, []).filter(d => d.date === today);
+    const betas = getJSON(STORAGE.beta, []).filter(b => b.date === today);
     const streak = getJSON(STORAGE.streak, { current: 0 });
+    document.getElementById('home-recovery-count').textContent = recoveries.length;
+    document.getElementById('home-output-count').textContent = betas.length;
+    document.getElementById('home-streak').textContent = streak.current;
 
-    els.homeRecoveryCount.textContent = recoveries.length;
-    els.homeDmnCount.textContent = dmns.length;
-    els.homeStreak.textContent = streak.current;
+    // M78 widget
+    const weights = getJSON(STORAGE.weights, []);
+    const latest = weights[weights.length - 1];
+    const m78cur = document.getElementById('m78-current');
+    const m78bar = document.getElementById('m78-bar');
+    if (latest) {
+      m78cur.textContent = latest.kg;
+      const progress = Math.max(0, Math.min(100, ((84 - latest.kg) / (84 - 78)) * 100));
+      m78bar.style.width = progress + '%';
+    }
 
-    // Ritual reminder (21:00+)
+    // HT ratio
+    const htLog = getJSON(STORAGE.ht_log, []).find(l => l.date === today);
+    if (htLog && (htLog.tech + htLog.touch) > 0) {
+      const ratio = Math.round((htLog.touch / (htLog.tech + htLog.touch)) * 100);
+      document.getElementById('ht-ratio').textContent = ratio + '%';
+    }
+
+    // Ritual reminder
     const todayRituals = getJSON(STORAGE.rituals, []).filter(r => r.date === today && r.completed);
-    els.homeReminder.style.display = (h >= 21 && todayRituals.length === 0) ? '' : 'none';
+    document.getElementById('home-reminder').style.display = (h >= 21 && todayRituals.length === 0) ? '' : 'none';
+
+    // Ritual hub streak
+    const hubStreak = document.getElementById('ritual-hub-streak');
+    if (hubStreak) hubStreak.textContent = '🔥 ' + streak.current + '日連続';
 
     // Recent activity
     const allEvents = [
-      ...recoveries.map(r => ({ icon: RX_CATEGORIES[r.type]?.icon || '🌿', text: r.title || RX_CATEGORIES[r.type]?.name || r.type, time: r.time })),
-      ...dmns.map(d => ({ icon: '✨', text: DMN_PRESETS[d.mode]?.label || 'DMN', time: d.time || '' })),
+      ...recoveries.map(r => ({ icon: RX_CATEGORIES[r.type]?.icon || '🌿', text: r.title || r.type, time: r.time })),
+      ...betas.map(b => ({ icon: '🚀', text: 'β版: ' + (b.text || '').slice(0, 20), time: b.time })),
+      ...getJSON(STORAGE.dmn, []).filter(d => d.date === today).map(d => ({ icon: '✨', text: DMN_PRESETS[d.mode]?.label || 'DMN', time: d.time || '' })),
       ...todayRituals.map(r => ({ icon: '🌙', text: '夜の儀式', time: r.time || '' })),
-    ].sort((a, b) => (b.time || '').localeCompare(a.time || '')).slice(0, 3);
+    ].sort((a, b) => (b.time || '').localeCompare(a.time || '')).slice(0, 5);
 
-    if (allEvents.length === 0) {
-      els.homeRecentList.innerHTML = '<p style="color:var(--text-muted);font-size:13px;">まだアクティビティがありません</p>';
-    } else {
-      els.homeRecentList.innerHTML = allEvents.map(e =>
-        `<div class="recent-item"><span class="recent-icon">${e.icon}</span><span class="recent-text">${e.text}</span><span class="recent-time">${e.time}</span></div>`
-      ).join('');
-    }
+    const recentList = document.getElementById('home-recent-list');
+    recentList.innerHTML = allEvents.length === 0
+      ? '<p style="color:var(--text-muted);font-size:13px;">まだアクティビティがありません</p>'
+      : allEvents.map(e => `<div class="recent-item"><span class="recent-icon">${e.icon}</span><span class="recent-text">${e.text}</span><span class="recent-time">${e.time}</span></div>`).join('');
   }
 
-  // ===== 8. MICRO-RECOVERY =====
+  // ===== 7. MICRO-RECOVERY =====
 
   let assessState = { fatigue: null, elapsed: null, pain: null };
   let currentRx = null;
-  let stretchIdx = 0;
-  let breathPhaseIdx = 0;
-  let breathPhaseTimer = null;
+  let matchedRxList = [], matchedRxIndex = 0;
+  let stretchIdx = 0, breathPhaseIdx = 0, breathPhaseTimer = null;
 
   function resetRecovery() {
-    assessState = { fatigue: null, elapsed: null, pain: null };
-    currentRx = null;
-    els.recoveryAssess.style.display = '';
-    els.recoveryPrescription.style.display = 'none';
-    els.recoverySession.style.display = 'none';
-    els.recoveryComplete.style.display = 'none';
-    els.recoveryBreathing.style.display = 'none';
-    els.recoveryStretch.style.display = 'none';
-    document.querySelectorAll('#recovery-assess .option-btn').forEach(b => b.classList.remove('selected'));
+    assessState = { fatigue: null, elapsed: null, pain: null }; currentRx = null;
+    document.getElementById('recovery-assess').style.display = '';
+    document.getElementById('recovery-prescription').style.display = 'none';
+    document.getElementById('recovery-session').style.display = 'none';
+    document.getElementById('recovery-complete').style.display = 'none';
+    const b = document.getElementById('recovery-breathing'); if(b) b.style.display = 'none';
+    const s = document.getElementById('recovery-stretch'); if(s) s.style.display = 'none';
+    document.querySelectorAll('#sub-micro .option-btn').forEach(b => b.classList.remove('selected'));
     document.getElementById('recovery-prescribe-btn').disabled = true;
   }
 
   function findMatchingPrescriptions() {
     const { fatigue, elapsed, pain } = assessState;
-    return PRESCRIPTIONS.filter(rx =>
-      rx.fatigue.includes(fatigue) &&
-      rx.elapsed.includes(elapsed) &&
-      rx.pain.includes(pain)
-    );
+    return PRESCRIPTIONS.filter(rx => rx.fatigue.includes(fatigue) && rx.elapsed.includes(elapsed) && rx.pain.includes(pain));
   }
-
-  let matchedRxList = [];
-  let matchedRxIndex = 0;
 
   function prescribeRecovery() {
     matchedRxList = findMatchingPrescriptions();
-    if (matchedRxList.length === 0) matchedRxList = PRESCRIPTIONS.filter(rx => rx.cat === 'hydrate' || rx.id === 12);
-    // Shuffle
-    for (let i = matchedRxList.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [matchedRxList[i], matchedRxList[j]] = [matchedRxList[j], matchedRxList[i]];
-    }
+    if (matchedRxList.length === 0) matchedRxList = PRESCRIPTIONS.filter(rx => rx.id === 12);
+    for (let i = matchedRxList.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [matchedRxList[i],matchedRxList[j]]=[matchedRxList[j],matchedRxList[i]]; }
     matchedRxIndex = 0;
     showPrescription(matchedRxList[0]);
   }
@@ -701,46 +561,28 @@
     document.getElementById('rx-title').textContent = rx.title;
     document.getElementById('rx-description').textContent = rx.desc;
     document.getElementById('rx-icon').textContent = cat.icon;
-    const mins = Math.floor(rx.duration / 60);
-    const secs = rx.duration % 60;
-    document.getElementById('rx-duration').textContent = mins > 0 ? mins + '分' + (secs > 0 ? secs + '秒' : '') : secs + '秒';
-    els.recoveryAssess.style.display = 'none';
-    els.recoveryPrescription.style.display = '';
+    const m = Math.floor(rx.duration/60), s = rx.duration%60;
+    document.getElementById('rx-duration').textContent = m > 0 ? m+'分'+(s>0?s+'秒':'') : s+'秒';
+    document.getElementById('recovery-assess').style.display = 'none';
+    document.getElementById('recovery-prescription').style.display = '';
   }
 
   function startRecoverySession() {
     const cat = RX_CATEGORIES[currentRx.cat];
-    els.recoveryPrescription.style.display = 'none';
-    els.recoverySession.style.display = '';
-    els.recoveryTimerLabel.textContent = currentRx.title;
-
-    if (cat.timerMode === 'breathing') {
-      els.recoveryBreathing.style.display = '';
-      startBreathingVisual();
-      playSoundById('breath_box');
-    } else if (cat.timerMode === 'stretch') {
-      els.recoveryStretch.style.display = '';
-      stretchIdx = 0;
-      showStretchStep();
-    } else if (cat.timerMode === 'music') {
-      const favs = getJSON(STORAGE.favs, []);
-      const defaultSounds = ['rain', 'ocean', 'forest'];
-      const pick = favs.length > 0 ? favs[0] : defaultSounds[Math.floor(Math.random() * defaultSounds.length)];
-      playSoundById(pick);
-    }
-
-    startTimer(currentRx.duration, els.recoveryRing, els.recoveryTimerTime, null, completeRecovery);
+    document.getElementById('recovery-prescription').style.display = 'none';
+    document.getElementById('recovery-session').style.display = '';
+    document.getElementById('recovery-timer-label').textContent = currentRx.title;
+    if (cat.timerMode === 'breathing') { document.getElementById('recovery-breathing').style.display = ''; startBreathingVisual(); playSoundById('breath_box'); }
+    else if (cat.timerMode === 'stretch') { document.getElementById('recovery-stretch').style.display = ''; stretchIdx = 0; showStretchStep(); }
+    else if (cat.timerMode === 'music') { playSoundById(['rain','ocean','forest'][Math.floor(Math.random()*3)]); }
+    startTimer(currentRx.duration, document.getElementById('recovery-ring'), document.getElementById('recovery-timer-time'), null, completeRecovery);
   }
 
   function completeRecovery() {
-    stopTimer();
-    stopAudio();
-    stopBreathingGuide();
-    stopBreathingVisual();
-    els.recoverySession.style.display = 'none';
-    els.recoveryComplete.style.display = '';
-    document.getElementById('recovery-complete-msg').textContent = currentRx.title + 'が完了しました。Orchidのエネルギーが少し回復しました。';
-
+    stopTimer(); stopAudio(); stopBreathingGuide(); stopBreathingVisual();
+    document.getElementById('recovery-session').style.display = 'none';
+    document.getElementById('recovery-complete').style.display = '';
+    document.getElementById('recovery-complete-msg').textContent = currentRx.title + 'が完了しました。';
     const records = getJSON(STORAGE.recoveries, []);
     records.push({ date: getTodayStr(), time: getTimeStr(), type: currentRx.cat, title: currentRx.title, duration: currentRx.duration, completed: true });
     setJSON(STORAGE.recoveries, records);
@@ -750,189 +592,121 @@
     breathPhaseIdx = 0;
     const update = () => {
       const phase = BREATHING_PHASES[breathPhaseIdx % BREATHING_PHASES.length];
-      els.breathingCircle.className = 'breathing-circle ' + phase.cls;
-      els.breathingText.textContent = phase.name;
-      breathPhaseTimer = setTimeout(() => {
-        breathPhaseIdx++;
-        update();
-      }, phase.duration * 1000);
+      const circle = document.getElementById('breathing-circle');
+      const text = document.getElementById('breathing-text');
+      if (circle) circle.className = 'breathing-circle ' + phase.cls;
+      if (text) text.textContent = phase.name;
+      breathPhaseTimer = setTimeout(() => { breathPhaseIdx++; update(); }, phase.duration * 1000);
     };
     update();
   }
-
-  function stopBreathingVisual() {
-    if (breathPhaseTimer) clearTimeout(breathPhaseTimer);
-    breathPhaseTimer = null;
-  }
+  function stopBreathingVisual() { if (breathPhaseTimer) clearTimeout(breathPhaseTimer); breathPhaseTimer = null; }
 
   function showStretchStep() {
     if (stretchIdx >= STRETCH_STEPS.length) return;
     const step = STRETCH_STEPS[stretchIdx];
     document.getElementById('stretch-name').textContent = step.name;
     document.getElementById('stretch-desc').textContent = step.desc;
-    document.getElementById('stretch-counter').textContent = `${stretchIdx + 1} / ${STRETCH_STEPS.length}`;
+    document.getElementById('stretch-counter').textContent = `${stretchIdx+1} / ${STRETCH_STEPS.length}`;
   }
 
-  // ===== 9. DMN =====
+  // ===== 8. DMN =====
 
   let dmnState = { mode: null, time: null, sound: null, goodThings: true };
 
   function resetDMN() {
     dmnState = { mode: null, time: null, sound: null, goodThings: true };
-    els.dmnModes.style.display = '';
-    els.dmnConfig.style.display = 'none';
-    els.dmnSession.style.display = 'none';
-    els.dmnGoodthings.style.display = 'none';
-    els.dmnComplete.style.display = 'none';
+    document.getElementById('dmn-modes').style.display = '';
+    document.getElementById('dmn-config').style.display = 'none';
+    document.getElementById('dmn-session').style.display = 'none';
+    document.getElementById('dmn-goodthings').style.display = 'none';
+    document.getElementById('dmn-complete').style.display = 'none';
   }
 
   function showDMNConfig(mode) {
     dmnState.mode = mode;
     const preset = DMN_PRESETS[mode];
-    els.dmnConfigTitle.textContent = preset.label;
-    dmnState.sound = preset.defaultSound;
-    dmnState.goodThings = preset.goodThings;
-
-    // Time options
-    els.dmnTimeOptions.innerHTML = preset.times.map((t, i) =>
-      `<button class="option-btn${i === 0 ? ' selected' : ''}" data-value="${t}">${t}分</button>`
-    ).join('');
+    document.getElementById('dmn-config-title').textContent = preset.label;
+    dmnState.sound = preset.defaultSound; dmnState.goodThings = preset.goodThings;
+    document.getElementById('dmn-time-options').innerHTML = preset.times.map((t,i) =>
+      `<button class="option-btn${i===0?' selected':''}" data-value="${t}">${t}分</button>`).join('');
     dmnState.time = preset.times[0];
-
-    // Sound select
     const builtins = SENSORY_CATALOG.filter(c => c.type === 'builtin');
-    els.dmnSoundSelect.innerHTML = builtins.map(c =>
-      `<button class="sound-chip${c.id === preset.defaultSound ? ' selected' : ''}" data-sound="${c.id}">${c.icon} ${c.name}</button>`
-    ).join('');
-
-    // Good things toggle
-    els.dmnGoodthingsToggleWrap.style.display = mode === 'bath' ? '' : 'none';
-    els.dmnGoodthingsToggle.checked = preset.goodThings;
-
-    els.dmnModes.style.display = 'none';
-    els.dmnConfig.style.display = '';
+    document.getElementById('dmn-sound-select').innerHTML = builtins.map(c =>
+      `<button class="sound-chip${c.id===preset.defaultSound?' selected':''}" data-sound="${c.id}">${c.icon} ${c.name}</button>`).join('');
+    document.getElementById('dmn-goodthings-toggle-wrap').style.display = mode === 'bath' ? '' : 'none';
+    document.getElementById('dmn-goodthings-toggle').checked = preset.goodThings;
+    document.getElementById('dmn-modes').style.display = 'none';
+    document.getElementById('dmn-config').style.display = '';
   }
 
   function startDMNSession() {
-    els.dmnConfig.style.display = 'none';
-    els.dmnSession.style.display = '';
-    const soundItem = SENSORY_CATALOG.find(c => c.id === dmnState.sound);
-    els.dmnSoundName.textContent = soundItem ? soundItem.name : '';
+    document.getElementById('dmn-config').style.display = 'none';
+    document.getElementById('dmn-session').style.display = '';
+    const si = SENSORY_CATALOG.find(c => c.id === dmnState.sound);
+    document.getElementById('dmn-sound-name').textContent = si ? si.name : '';
     playSoundById(dmnState.sound);
-
-    const duration = dmnState.time * 60;
-    startTimer(duration, null, els.dmnSessionTimer, null, () => {
+    startTimer(dmnState.time * 60, null, document.getElementById('dmn-session-timer'), null, () => {
       stopAudio();
-      if (dmnState.mode === 'bath' && dmnState.goodThings) {
-        showDMNGoodThings();
-      } else {
-        completeDMN([]);
-      }
+      if (dmnState.mode === 'bath' && dmnState.goodThings) showDMNGoodThings();
+      else completeDMN([]);
     });
   }
 
   function showDMNGoodThings() {
-    els.dmnSession.style.display = 'none';
-    els.dmnGoodthings.style.display = '';
-    // Random placeholders
-    ['gt-1', 'gt-2', 'gt-3'].forEach(id => {
-      const el = document.getElementById(id);
-      el.value = '';
-      el.placeholder = GOOD_THINGS_PLACEHOLDERS[Math.floor(Math.random() * GOOD_THINGS_PLACEHOLDERS.length)];
-    });
+    document.getElementById('dmn-session').style.display = 'none';
+    document.getElementById('dmn-goodthings').style.display = '';
+    ['gt-1','gt-2','gt-3'].forEach(id => { const el = document.getElementById(id); el.value = ''; el.placeholder = GOOD_THINGS_PLACEHOLDERS[Math.floor(Math.random()*GOOD_THINGS_PLACEHOLDERS.length)]; });
   }
 
   function completeDMN(goodThings) {
-    els.dmnSession.style.display = 'none';
-    els.dmnGoodthings.style.display = 'none';
-    els.dmnComplete.style.display = '';
-
+    document.getElementById('dmn-session').style.display = 'none';
+    document.getElementById('dmn-goodthings').style.display = 'none';
+    document.getElementById('dmn-complete').style.display = '';
     const records = getJSON(STORAGE.dmn, []);
-    records.push({
-      date: getTodayStr(), time: getTimeStr(), mode: dmnState.mode,
-      duration: dmnState.time * 60, sound: dmnState.sound,
-      goodThings: goodThings || [], completed: true,
-    });
+    records.push({ date: getTodayStr(), time: getTimeStr(), mode: dmnState.mode, duration: dmnState.time*60, sound: dmnState.sound, goodThings: goodThings || [], completed: true });
     setJSON(STORAGE.dmn, records);
   }
 
-  // ===== 10. SENSORY LIBRARY =====
+  // ===== 9. SENSORY LIBRARY =====
 
-  let sensoryFilter = 'all';
-  let sensoryPlaying = null;
-  let sensoryPlayerTimer = null;
+  let sensoryFilter = 'all', sensoryPlaying = null, sensoryPlayerTimer = null;
 
   function renderSensoryCatalog(filter) {
     sensoryFilter = filter;
     const favs = getJSON(STORAGE.favs, []);
     let items = SENSORY_CATALOG;
-
-    if (filter === 'favorite') {
-      items = items.filter(c => favs.includes(c.id));
-    } else if (filter !== 'all') {
-      const stateMap = { depleted: 'depleted', recovering: 'recovering', stable: 'stable', transition: 'transition' };
-      items = items.filter(c => c.states.includes(stateMap[filter]));
-    }
-
-    // Update filter buttons
-    document.querySelectorAll('.filter-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.filter === filter);
-    });
-
-    els.sensoryCatalog.innerHTML = items.map(c => {
-      const isFav = favs.includes(c.id);
-      const isSpotify = c.type === 'external';
-      const playIcon = isSpotify ? '🔗' : '▶';
-      const badge = isSpotify
-        ? '<span class="sensory-card-badge badge-spotify">Spotify</span>'
-        : '<span class="sensory-card-badge badge-builtin">内蔵</span>';
-      return `<div class="sensory-card" data-id="${c.id}">
-        <span class="sensory-card-icon">${c.icon}</span>
-        <div class="sensory-card-info">
-          <span class="sensory-card-name">${c.name}${badge}</span>
-          <span class="sensory-card-meta">${c.desc}</span>
-        </div>
-        <div class="sensory-card-actions">
-          <button class="sensory-play-btn" data-id="${c.id}">${playIcon}</button>
-          <button class="sensory-fav-btn${isFav ? ' favorited' : ''}" data-id="${c.id}">${isFav ? '★' : '☆'}</button>
-        </div>
-      </div>`;
-    }).join('') || '<p style="color:var(--text-muted);font-size:13px;text-align:center;padding:20px;">該当するサウンドがありません</p>';
+    if (filter === 'favorite') items = items.filter(c => favs.includes(c.id));
+    else if (filter !== 'all') items = items.filter(c => c.states.includes(filter));
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+    const catalog = document.getElementById('sensory-catalog');
+    catalog.innerHTML = items.map(c => {
+      const isFav = favs.includes(c.id), isSpotify = c.type === 'external';
+      const badge = isSpotify ? '<span class="sensory-card-badge badge-spotify">Spotify</span>' : '<span class="sensory-card-badge badge-builtin">内蔵</span>';
+      return `<div class="sensory-card"><span class="sensory-card-icon">${c.icon}</span><div class="sensory-card-info"><span class="sensory-card-name">${c.name}${badge}</span><span class="sensory-card-meta">${c.desc}</span></div><div class="sensory-card-actions"><button class="sensory-play-btn" data-id="${c.id}">${isSpotify?'🔗':'▶'}</button><button class="sensory-fav-btn${isFav?' favorited':''}" data-id="${c.id}">${isFav?'★':'☆'}</button></div></div>`;
+    }).join('') || '<p style="color:var(--text-muted);font-size:13px;text-align:center;padding:20px;">該当なし</p>';
   }
 
   function showSensoryPlayer(id) {
     const item = SENSORY_CATALOG.find(c => c.id === id);
-    if (!item || item.type === 'external') {
-      if (item) window.open(item.url, '_blank');
-      return;
-    }
+    if (!item) return;
+    if (item.type === 'external') { window.open(item.url, '_blank'); return; }
     sensoryPlaying = id;
-    els.sensoryBrowse.style.display = 'none';
-    els.sensoryPlayer.style.display = '';
-    els.playerName.textContent = item.name;
-    els.playerToggle.textContent = '⏸';
-
-    // Wave bars
-    els.playerWave.innerHTML = Array(7).fill(0).map(() => '<div class="wave-bar"></div>').join('');
-
+    document.getElementById('sensory-browse').style.display = 'none';
+    document.getElementById('sensory-player').style.display = '';
+    document.getElementById('player-name').textContent = item.name;
+    document.getElementById('player-toggle').textContent = '⏸';
+    document.getElementById('player-wave').innerHTML = Array(7).fill(0).map(() => '<div class="wave-bar"></div>').join('');
     playSoundById(id);
     let elapsed = 0;
-    sensoryPlayerTimer = setInterval(() => {
-      elapsed++;
-      const m = Math.floor(elapsed / 60);
-      const s = elapsed % 60;
-      els.playerTimer.textContent = m + ':' + s.toString().padStart(2, '0');
-    }, 1000);
+    sensoryPlayerTimer = setInterval(() => { elapsed++; document.getElementById('player-timer').textContent = Math.floor(elapsed/60)+':'+String(elapsed%60).padStart(2,'0'); }, 1000);
   }
 
   function closeSensoryPlayer() {
-    stopAudio();
-    stopBreathingGuide();
-    if (sensoryPlayerTimer) clearInterval(sensoryPlayerTimer);
-    sensoryPlayerTimer = null;
-    sensoryPlaying = null;
-    els.sensoryPlayer.style.display = 'none';
-    els.sensoryBrowse.style.display = '';
+    stopAudio(); stopBreathingGuide();
+    if (sensoryPlayerTimer) clearInterval(sensoryPlayerTimer); sensoryPlayerTimer = null;
+    document.getElementById('sensory-player').style.display = 'none';
+    document.getElementById('sensory-browse').style.display = '';
   }
 
   function toggleFavorite(id) {
@@ -943,111 +717,340 @@
     renderSensoryCatalog(sensoryFilter);
   }
 
-  // ===== 11. IRON CURTAIN RITUAL =====
+  // ===== 10. β VERSION =====
+
+  function renderBetaList() {
+    const items = getJSON(STORAGE.beta, []).sort((a,b) => (b.date+b.time).localeCompare(a.date+a.time)).slice(0, 30);
+    const catLabels = { teach: '授業', write: '執筆', idea: '提案', other: 'その他' };
+    document.getElementById('beta-list').innerHTML = items.map(i =>
+      `<div class="journal-item"><div class="journal-item-header"><span>${i.date}</span><span>${i.time}</span>${i.cat?`<span class="journal-item-tag">${catLabels[i.cat]||i.cat}</span>`:''}</div><div class="journal-item-text">${escapeHtml(i.text)}</div></div>`
+    ).join('') || '<p style="color:var(--text-muted);font-size:13px;">まだリリースがありません。最初のβ版を出しましょう！</p>';
+  }
+
+  function saveBeta() {
+    const text = document.getElementById('beta-text').value.trim();
+    if (!text) return;
+    const catBtn = document.querySelector('[data-field="beta-cat"] .option-btn.selected');
+    const cat = catBtn ? catBtn.dataset.value : 'other';
+    const items = getJSON(STORAGE.beta, []);
+    items.push({ date: getTodayStr(), time: getTimeStr(), text, cat });
+    setJSON(STORAGE.beta, items);
+    document.getElementById('beta-text').value = '';
+    document.querySelectorAll('[data-field="beta-cat"] .option-btn').forEach(b => b.classList.remove('selected'));
+    renderBetaList();
+  }
+
+  // ===== 11. NARRATIVE JOURNAL =====
+
+  const PHASE_LABELS = { rugby: '🏉 ラグビー', at: '🥾 AT', katata: '🏫 堅田', yawata: '🤝 八幡西', ouji: '✨ 皇子山', nl: '🇳🇱 オランダ' };
+
+  function renderNarrativeList() {
+    const items = getJSON(STORAGE.narratives, []).sort((a,b) => (b.date+b.time).localeCompare(a.date+a.time)).slice(0, 30);
+    document.getElementById('narrative-list').innerHTML = items.map(i =>
+      `<div class="journal-item"><div class="journal-item-header"><span>${i.date}</span><span>${i.time}</span>${i.phase?`<span class="journal-item-tag">${PHASE_LABELS[i.phase]||i.phase}</span>`:''}</div><div class="journal-item-text">${escapeHtml(i.text)}</div></div>`
+    ).join('') || '<p style="color:var(--text-muted);font-size:13px;">物語はまだ始まっていません</p>';
+  }
+
+  function saveNarrative() {
+    const text = document.getElementById('narrative-text').value.trim();
+    if (!text) return;
+    const phaseBtn = document.querySelector('[data-field="narrative-phase"] .option-btn.selected');
+    const phase = phaseBtn ? phaseBtn.dataset.value : '';
+    const items = getJSON(STORAGE.narratives, []);
+    items.push({ date: getTodayStr(), time: getTimeStr(), text, phase });
+    setJSON(STORAGE.narratives, items);
+    document.getElementById('narrative-text').value = '';
+    document.querySelectorAll('[data-field="narrative-phase"] .option-btn').forEach(b => b.classList.remove('selected'));
+    renderNarrativeList();
+  }
+
+  // ===== 12. STUDENT TALENT =====
+
+  function renderTalentList() {
+    const items = getJSON(STORAGE.talents, []).sort((a,b) => (b.date+b.time).localeCompare(a.date+a.time)).slice(0, 50);
+    document.getElementById('talent-list').innerHTML = items.map(i =>
+      `<div class="journal-item"><div class="journal-item-header"><span>${i.date}</span><span>${i.time}</span><span class="journal-item-tag">🌟 ${escapeHtml(i.student)}</span></div><div class="journal-item-text">${escapeHtml(i.text)}</div></div>`
+    ).join('') || '<p style="color:var(--text-muted);font-size:13px;">生徒の才能を見つけに行きましょう</p>';
+  }
+
+  function saveTalent() {
+    const student = document.getElementById('talent-student').value.trim();
+    const text = document.getElementById('talent-text').value.trim();
+    if (!student || !text) return;
+    const items = getJSON(STORAGE.talents, []);
+    items.push({ date: getTodayStr(), time: getTimeStr(), student, text });
+    setJSON(STORAGE.talents, items);
+    document.getElementById('talent-student').value = '';
+    document.getElementById('talent-text').value = '';
+    renderTalentList();
+  }
+
+  // ===== 13. LESSON FORGE =====
+
+  function resetLesson() {
+    document.getElementById('lesson-input').style.display = '';
+    document.getElementById('lesson-result').style.display = 'none';
+    document.getElementById('lesson-idea').value = '';
+    renderLessonList();
+  }
+
+  function forgeLesson() {
+    const idea = document.getElementById('lesson-idea').value.trim();
+    if (!idea) return;
+    const fwBtn = document.querySelector('[data-field="lesson-fw"] .option-btn.selected');
+    const fwKey = fwBtn ? fwBtn.dataset.value : 'pbl';
+    const fw = LESSON_FRAMEWORKS[fwKey];
+    let html = `<h3>${fw.name}フレームワークで構造化</h3><p>タネ: 「${escapeHtml(idea)}」</p>`;
+    fw.sections.forEach(s => { html += `<h3>${s}</h3><p>このセクションを具体化してください。「${escapeHtml(idea)}」の文脈で、${s}をどう設計するか？</p>`; });
+    document.getElementById('lesson-output').innerHTML = html;
+    document.getElementById('lesson-input').style.display = 'none';
+    document.getElementById('lesson-result').style.display = '';
+    const items = getJSON(STORAGE.lessons, []);
+    items.push({ date: getTodayStr(), time: getTimeStr(), idea, framework: fwKey });
+    setJSON(STORAGE.lessons, items);
+  }
+
+  function renderLessonList() {
+    const items = getJSON(STORAGE.lessons, []).sort((a,b) => (b.date+b.time).localeCompare(a.date+a.time)).slice(0, 20);
+    const fwLabels = { pbl: 'PBL', jena: 'イエナ', inquiry: '探究' };
+    document.getElementById('lesson-list').innerHTML = items.map(i =>
+      `<div class="journal-item"><div class="journal-item-header"><span>${i.date}</span><span class="journal-item-tag">${fwLabels[i.framework]||i.framework}</span></div><div class="journal-item-text">${escapeHtml(i.idea)}</div></div>`
+    ).join('');
+  }
+
+  // ===== 14. PERFECTIONISM BREAKER =====
+
+  let perfState = { task: '', planned: 30, startedAt: null };
+
+  function resetPerfectionism() {
+    perfState = { task: '', planned: 30, startedAt: null };
+    document.getElementById('perf-setup').style.display = '';
+    document.getElementById('perf-timer').style.display = 'none';
+    document.getElementById('perf-complete').style.display = 'none';
+    document.getElementById('perf-alert').style.display = 'none';
+    document.getElementById('perf-task').value = '';
+  }
+
+  function startPerfectionism() {
+    perfState.task = document.getElementById('perf-task').value.trim() || 'タスク';
+    const timeBtn = document.querySelector('[data-field="perf-time"] .option-btn.selected');
+    perfState.planned = parseInt(timeBtn ? timeBtn.dataset.value : '30');
+    perfState.startedAt = Date.now();
+    document.getElementById('perf-task-display').textContent = perfState.task;
+    document.getElementById('perf-setup').style.display = 'none';
+    document.getElementById('perf-timer').style.display = '';
+    const threshold80 = perfState.planned * 60 * 0.8;
+    let alertShown = false;
+    startTimer(perfState.planned * 60, document.getElementById('perf-ring'), document.getElementById('perf-timer-time'),
+      (remaining, elapsed) => {
+        if (elapsed >= threshold80 && !alertShown) {
+          alertShown = true;
+          document.getElementById('perf-alert').style.display = '';
+          document.getElementById('perf-timer-label').textContent = '80%到達！';
+        }
+      },
+      () => completePerfectionism(false)
+    );
+  }
+
+  function completePerfectionism(at80) {
+    stopTimer();
+    const actual = Math.round((Date.now() - perfState.startedAt) / 60000);
+    document.getElementById('perf-timer').style.display = 'none';
+    document.getElementById('perf-complete').style.display = '';
+    document.getElementById('perf-complete-msg').textContent = at80
+      ? `「${perfState.task}」を${actual}分でβ版リリース！完璧主義を遮断しました。`
+      : `「${perfState.task}」を${actual}分で完了しました。`;
+    const items = getJSON(STORAGE.perfectionism, []);
+    items.push({ date: getTodayStr(), time: getTimeStr(), task: perfState.task, planned: perfState.planned, actual, at80 });
+    setJSON(STORAGE.perfectionism, items);
+  }
+
+  // ===== 15. VALUES CHECKER =====
+
+  function resetValues() {
+    document.getElementById('values-input').style.display = '';
+    document.getElementById('values-result').style.display = 'none';
+    document.getElementById('values-decision').value = '';
+    ['vs1','vs2','vs3','vs4','vs5'].forEach(id => { document.getElementById(id).value = 5; document.getElementById(id+'-score').textContent = '5'; });
+    renderValuesList();
+  }
+
+  function checkValues() {
+    const decision = document.getElementById('values-decision').value.trim() || '（未入力）';
+    const scores = ['vs1','vs2','vs3','vs4','vs5'].map(id => parseInt(document.getElementById(id).value));
+    const total = scores.reduce((a,b) => a+b, 0);
+    document.getElementById('values-total').textContent = total;
+
+    let verdict = '';
+    if (total >= 40) verdict = '✅ 高い整合性。あなたの核と強く共鳴しています。自信を持って進みましょう。';
+    else if (total >= 30) verdict = '🟡 概ね整合。一部の価値観と合わない部分がありますが、許容範囲です。';
+    else if (total >= 20) verdict = '⚠️ 要注意。あなたの核と乖離している要素があります。何を犠牲にするか自覚した上で。';
+    else verdict = '🔴 低い整合性。この選択はあなたの核から大きく外れています。本当にこの道でいいですか？';
+
+    document.getElementById('values-verdict').textContent = verdict;
+
+    const labels = ['逃げずに飛び込む', '人を愛でる', 'シンプルと余白', '学びの主体性', '協働と共創'];
+    document.getElementById('values-bars').innerHTML = scores.map((s, i) =>
+      `<div class="values-bar-item"><span class="values-bar-label">${labels[i]}</span><div class="values-bar-track"><div class="values-bar-fill" style="width:${s*10}%"></div></div><span class="values-bar-num">${s}</span></div>`
+    ).join('');
+
+    document.getElementById('values-input').style.display = 'none';
+    document.getElementById('values-result').style.display = '';
+
+    const items = getJSON(STORAGE.values_log, []);
+    items.push({ date: getTodayStr(), time: getTimeStr(), decision, scores, total });
+    setJSON(STORAGE.values_log, items);
+  }
+
+  function renderValuesList() {
+    const items = getJSON(STORAGE.values_log, []).sort((a,b) => (b.date+b.time).localeCompare(a.date+a.time)).slice(0, 10);
+    document.getElementById('values-list').innerHTML = items.map(i =>
+      `<div class="journal-item"><div class="journal-item-header"><span>${i.date}</span><span class="journal-item-tag">${i.total}/50</span></div><div class="journal-item-text">${escapeHtml(i.decision)}</div></div>`
+    ).join('');
+  }
+
+  // ===== 16. NIGHT RITUAL =====
 
   let ritualGoodThings = [];
 
   function resetRitual() {
     ritualGoodThings = [];
-    els.ritualEntry.style.display = '';
-    els.ritualStep1.style.display = 'none';
-    els.ritualStep2.style.display = 'none';
-    els.ritualStep3.style.display = 'none';
-    els.ritualStep4.style.display = 'none';
-    ['ritual-gt-1', 'ritual-gt-2', 'ritual-gt-3'].forEach(id => { document.getElementById(id).value = ''; });
-
-    const streak = getJSON(STORAGE.streak, { current: 0, best: 0, lastDate: '' });
-    els.ritualStreakDisplay.textContent = streak.current;
+    document.getElementById('ritual-entry').style.display = '';
+    ['ritual-step1','ritual-step2','ritual-step3','ritual-step4'].forEach(id => document.getElementById(id).style.display = 'none');
+    ['ritual-gt-1','ritual-gt-2','ritual-gt-3'].forEach(id => { document.getElementById(id).value = ''; });
+    const streak = getJSON(STORAGE.streak, { current: 0 });
+    document.getElementById('ritual-streak-display').textContent = streak.current;
   }
 
   function startRitualStep1() {
-    els.ritualEntry.style.display = 'none';
-    els.ritualStep1.style.display = '';
-    const now = new Date();
-    const days = ['日', '月', '火', '水', '木', '金', '土'];
-    els.ritualDate.textContent = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日（${days[now.getDay()]}）`;
+    document.getElementById('ritual-entry').style.display = 'none';
+    document.getElementById('ritual-step1').style.display = '';
+    const now = new Date(), days = ['日','月','火','水','木','金','土'];
+    document.getElementById('ritual-date').textContent = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日（${days[now.getDay()]}）`;
   }
 
   function startRitualStep2() {
-    els.ritualStep1.style.display = 'none';
-    els.ritualStep2.style.display = '';
-    // Random placeholders
-    ['ritual-gt-1', 'ritual-gt-2', 'ritual-gt-3'].forEach(id => {
-      document.getElementById(id).placeholder = GOOD_THINGS_PLACEHOLDERS[Math.floor(Math.random() * GOOD_THINGS_PLACEHOLDERS.length)];
+    document.getElementById('ritual-step1').style.display = 'none';
+    document.getElementById('ritual-step2').style.display = '';
+    ['ritual-gt-1','ritual-gt-2','ritual-gt-3'].forEach(id => {
+      document.getElementById(id).placeholder = GOOD_THINGS_PLACEHOLDERS[Math.floor(Math.random()*GOOD_THINGS_PLACEHOLDERS.length)];
     });
   }
 
   function startRitualStep3() {
-    ritualGoodThings = ['ritual-gt-1', 'ritual-gt-2', 'ritual-gt-3']
-      .map(id => document.getElementById(id).value.trim())
-      .filter(v => v.length > 0);
-
-    els.ritualStep2.style.display = 'none';
-    els.ritualStep3.style.display = '';
-
-    // Play default sound
-    const favs = getJSON(STORAGE.favs, []);
-    const sound = favs.length > 0 ? favs[0] : 'rain';
-    playSoundById(sound);
-
-    startTimer(600, null, els.ritualSessionTimer, null, () => {
-      stopAudio();
-      startRitualStep4();
-    });
+    ritualGoodThings = ['ritual-gt-1','ritual-gt-2','ritual-gt-3'].map(id => document.getElementById(id).value.trim()).filter(v => v);
+    document.getElementById('ritual-step2').style.display = 'none';
+    document.getElementById('ritual-step3').style.display = '';
+    playSoundById(getJSON(STORAGE.favs, []).length > 0 ? getJSON(STORAGE.favs, [])[0] : 'rain');
+    startTimer(600, null, document.getElementById('ritual-session-timer'), null, () => { stopAudio(); startRitualStep4(); });
   }
 
   function startRitualStep4() {
-    stopTimer();
-    stopAudio();
-    els.ritualStep3.style.display = 'none';
-    els.ritualStep4.style.display = '';
-
-    // Update streak
+    stopTimer(); stopAudio();
+    document.getElementById('ritual-step3').style.display = 'none';
+    document.getElementById('ritual-step4').style.display = '';
     const today = getTodayStr();
     const streak = getJSON(STORAGE.streak, { current: 0, best: 0, lastDate: '' });
-    const yesterday = new Date(Date.now() - 4 * 3600000 - 86400000).toISOString().slice(0, 10);
-
-    if (streak.lastDate === today) {
-      // Already completed today
-    } else if (streak.lastDate === yesterday) {
-      streak.current++;
-    } else {
-      streak.current = 1;
-    }
+    const yesterday = new Date(Date.now() - 4*3600000 - 86400000).toISOString().slice(0, 10);
+    if (streak.lastDate !== today) { streak.current = streak.lastDate === yesterday ? streak.current + 1 : 1; }
     streak.lastDate = today;
     if (streak.current > streak.best) streak.best = streak.current;
     setJSON(STORAGE.streak, streak);
-
-    els.ritualFinalStreak.textContent = streak.current;
-
-    // Save ritual record
+    document.getElementById('ritual-final-streak').textContent = streak.current;
     const rituals = getJSON(STORAGE.rituals, []);
-    rituals.push({
-      date: today, time: getTimeStr(),
-      goodThings: ritualGoodThings, completed: true,
-    });
+    rituals.push({ date: today, time: getTimeStr(), goodThings: ritualGoodThings, completed: true });
     setJSON(STORAGE.rituals, rituals);
   }
 
-  // ===== 12. EVENT LISTENERS =====
+  // ===== 17. SIDE-BY-SIDE =====
+
+  let sbsQuestion = '';
+
+  function resetSideBySide() {
+    document.getElementById('sbs-setup').style.display = '';
+    document.getElementById('sbs-session').style.display = 'none';
+    document.getElementById('sbs-complete').style.display = 'none';
+    shuffleSBSQuestion();
+  }
+
+  function shuffleSBSQuestion() {
+    sbsQuestion = SBS_QUESTIONS[Math.floor(Math.random() * SBS_QUESTIONS.length)];
+    document.getElementById('sbs-question').textContent = sbsQuestion;
+  }
+
+  function startSideBySide() {
+    const timeBtn = document.querySelector('[data-field="sbs-time"] .option-btn.selected');
+    const mins = parseInt(timeBtn ? timeBtn.dataset.value : '15');
+    document.getElementById('sbs-session-question').textContent = sbsQuestion;
+    document.getElementById('sbs-setup').style.display = 'none';
+    document.getElementById('sbs-session').style.display = '';
+    startTimer(mins * 60, null, document.getElementById('sbs-session-timer'), null, completeSideBySide);
+  }
+
+  function completeSideBySide() {
+    stopTimer();
+    document.getElementById('sbs-session').style.display = 'none';
+    document.getElementById('sbs-complete').style.display = '';
+    const items = getJSON(STORAGE.sidebyside, []);
+    items.push({ date: getTodayStr(), time: getTimeStr(), question: sbsQuestion });
+    setJSON(STORAGE.sidebyside, items);
+  }
+
+  // ===== 18. HT COUNTER =====
+
+  let htMode = null, htStartTime = null;
+
+  function toggleHT(mode) {
+    const today = getTodayStr();
+    let log = getJSON(STORAGE.ht_log, []).find(l => l.date === today);
+    if (!log) { log = { date: today, tech: 0, touch: 0 }; const logs = getJSON(STORAGE.ht_log, []); logs.push(log); setJSON(STORAGE.ht_log, logs); }
+
+    // Stop current tracking
+    if (htMode && htStartTime) {
+      const elapsed = Math.round((Date.now() - htStartTime) / 60000);
+      const logs = getJSON(STORAGE.ht_log, []);
+      const entry = logs.find(l => l.date === today);
+      if (entry) { entry[htMode] += elapsed; setJSON(STORAGE.ht_log, logs); }
+    }
+
+    if (htMode === mode) { htMode = null; htStartTime = null; }
+    else { htMode = mode; htStartTime = Date.now(); }
+
+    document.getElementById('ht-tech-btn').classList.toggle('active-tech', htMode === 'tech');
+    document.getElementById('ht-touch-btn').classList.toggle('active-touch', htMode === 'touch');
+    document.getElementById('ht-status').textContent = htMode ? (htMode === 'tech' ? '💻 High-Tech計測中...' : '🤝 High-Touch計測中...') : 'タップして計測開始';
+    updateHome();
+  }
+
+  // ===== 19. UTILITY =====
+
+  function escapeHtml(str) { const d = document.createElement('div'); d.textContent = str; return d.innerHTML; }
+
+  // ===== 20. EVENT LISTENERS =====
 
   function initEvents() {
-    // Navigation (all buttons with data-screen)
+    // Tab navigation
     document.addEventListener('click', e => {
-      const btn = e.target.closest('[data-screen]');
-      if (btn) {
-        const screen = btn.dataset.screen;
-        if (screens[screen]) {
-          stopTimer();
-          stopAudio();
-          stopBreathingGuide();
-          stopBreathingVisual();
-          showScreen(screen);
-        }
+      const screenBtn = e.target.closest('[data-screen]');
+      if (screenBtn && !screenBtn.closest('.sub-view')) {
+        stopTimer(); stopAudio(); stopBreathingGuide(); stopBreathingVisual();
+        showScreen(screenBtn.dataset.screen);
+        return;
       }
     });
 
-    // Option buttons (assessment & config)
+    // Hub → Sub navigation
+    document.addEventListener('click', e => {
+      const hubCard = e.target.closest('[data-sub]');
+      if (hubCard) { showSub(hubCard.dataset.sub); return; }
+      const backBtn = e.target.closest('.sub-back');
+      if (backBtn) { showHub(backBtn.dataset.hub); return; }
+      const subBack = e.target.closest('[data-sub-back]');
+      if (subBack) { showHub(subBack.dataset['subBack']); return; }
+    });
+
+    // Option buttons
     document.addEventListener('click', e => {
       const btn = e.target.closest('.option-btn');
       if (!btn) return;
@@ -1055,20 +1058,12 @@
       if (!group) return;
       group.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
-
-      const field = group.dataset.field;
-      const value = btn.dataset.value;
-
-      // Recovery assessment
+      const field = group.dataset.field, value = btn.dataset.value;
       if (field in assessState) {
         assessState[field] = value;
-        const allSet = assessState.fatigue && assessState.elapsed && assessState.pain;
-        document.getElementById('recovery-prescribe-btn').disabled = !allSet;
+        document.getElementById('recovery-prescribe-btn').disabled = !(assessState.fatigue && assessState.elapsed && assessState.pain);
       }
-      // DMN time
-      if (field === 'dmn-time') {
-        dmnState.time = parseInt(value);
-      }
+      if (field === 'dmn-time') dmnState.time = parseInt(value);
     });
 
     // Sound chips
@@ -1080,155 +1075,112 @@
       dmnState.sound = chip.dataset.sound;
     });
 
-    // Recovery prescribe button
-    document.getElementById('recovery-prescribe-btn').addEventListener('click', () => {
-      prescribeRecovery();
-    });
-
-    // Recovery reroll - cycle through matched prescriptions
+    // Recovery
+    document.getElementById('recovery-prescribe-btn').addEventListener('click', prescribeRecovery);
     document.getElementById('recovery-reroll-btn').addEventListener('click', () => {
       if (matchedRxList.length <= 1) return;
       matchedRxIndex = (matchedRxIndex + 1) % matchedRxList.length;
       showPrescription(matchedRxList[matchedRxIndex]);
     });
-
-    // Recovery start
     document.getElementById('recovery-start-btn').addEventListener('click', startRecoverySession);
+    document.getElementById('recovery-stop-btn').addEventListener('click', () => { completeRecovery(); });
+    document.getElementById('stretch-next-btn').addEventListener('click', () => { stretchIdx++; if (stretchIdx < STRETCH_STEPS.length) showStretchStep(); });
 
-    // Recovery stop
-    document.getElementById('recovery-stop-btn').addEventListener('click', () => {
-      stopTimer();
-      stopAudio();
-      stopBreathingGuide();
-      stopBreathingVisual();
-      completeRecovery();
-    });
-
-    // Stretch next
-    document.getElementById('stretch-next-btn').addEventListener('click', () => {
-      stretchIdx++;
-      if (stretchIdx < STRETCH_STEPS.length) showStretchStep();
-    });
-
-    // DMN mode cards
-    document.querySelectorAll('.dmn-mode-card').forEach(card => {
-      card.addEventListener('click', () => showDMNConfig(card.dataset.mode));
-    });
-
-    // DMN config back
-    document.getElementById('dmn-config-back').addEventListener('click', () => {
-      els.dmnConfig.style.display = 'none';
-      els.dmnModes.style.display = '';
-    });
-
-    // DMN good things toggle
-    els.dmnGoodthingsToggle.addEventListener('change', () => {
-      dmnState.goodThings = els.dmnGoodthingsToggle.checked;
-    });
-
-    // DMN start
+    // DMN
+    document.querySelectorAll('.dmn-mode-card').forEach(c => c.addEventListener('click', () => showDMNConfig(c.dataset.mode)));
+    document.getElementById('dmn-config-back').addEventListener('click', () => { document.getElementById('dmn-config').style.display = 'none'; document.getElementById('dmn-modes').style.display = ''; });
+    document.getElementById('dmn-goodthings-toggle').addEventListener('change', () => { dmnState.goodThings = document.getElementById('dmn-goodthings-toggle').checked; });
     document.getElementById('dmn-start-btn').addEventListener('click', startDMNSession);
-
-    // DMN pause
     document.getElementById('dmn-pause-btn').addEventListener('click', () => {
-      if (timerPaused) {
-        resumeTimer(null, els.dmnSessionTimer);
-        document.getElementById('dmn-pause-btn').textContent = '⏸ 一時停止';
-        if (audioCtx) audioCtx.resume();
-      } else {
-        pauseTimer();
-        document.getElementById('dmn-pause-btn').textContent = '▶ 再開';
-        if (audioCtx) audioCtx.suspend();
-      }
+      if (timerPaused) { resumeTimer(null, document.getElementById('dmn-session-timer')); document.getElementById('dmn-pause-btn').textContent = '⏸ 一時停止'; if (audioCtx) audioCtx.resume(); }
+      else { pauseTimer(); document.getElementById('dmn-pause-btn').textContent = '▶ 再開'; if (audioCtx) audioCtx.suspend(); }
     });
-
-    // DMN end
-    document.getElementById('dmn-end-btn').addEventListener('click', () => {
-      stopTimer();
-      stopAudio();
-      if (dmnState.mode === 'bath' && dmnState.goodThings) {
-        showDMNGoodThings();
-      } else {
-        completeDMN([]);
-      }
-    });
-
-    // DMN good things done
-    document.getElementById('dmn-gt-done-btn').addEventListener('click', () => {
-      const gts = ['gt-1', 'gt-2', 'gt-3'].map(id => document.getElementById(id).value.trim()).filter(v => v);
-      completeDMN(gts);
-    });
+    document.getElementById('dmn-end-btn').addEventListener('click', () => { stopTimer(); stopAudio(); if (dmnState.mode==='bath'&&dmnState.goodThings) showDMNGoodThings(); else completeDMN([]); });
+    document.getElementById('dmn-gt-done-btn').addEventListener('click', () => { completeDMN(['gt-1','gt-2','gt-3'].map(id => document.getElementById(id).value.trim()).filter(v => v)); });
     document.getElementById('dmn-gt-skip-btn').addEventListener('click', () => completeDMN([]));
 
-    // Sensory filters
-    els.sensoryFilters.addEventListener('click', e => {
-      const btn = e.target.closest('.filter-btn');
-      if (btn) renderSensoryCatalog(btn.dataset.filter);
+    // Sensory
+    document.getElementById('sensory-filters').addEventListener('click', e => { const b = e.target.closest('.filter-btn'); if (b) renderSensoryCatalog(b.dataset.filter); });
+    document.getElementById('sensory-catalog').addEventListener('click', e => {
+      const p = e.target.closest('.sensory-play-btn'); if (p) { showSensoryPlayer(p.dataset.id); return; }
+      const f = e.target.closest('.sensory-fav-btn'); if (f) { toggleFavorite(f.dataset.id); return; }
     });
-
-    // Sensory play/fav
-    els.sensoryCatalog.addEventListener('click', e => {
-      const playBtn = e.target.closest('.sensory-play-btn');
-      if (playBtn) { showSensoryPlayer(playBtn.dataset.id); return; }
-      const favBtn = e.target.closest('.sensory-fav-btn');
-      if (favBtn) { toggleFavorite(favBtn.dataset.id); return; }
-    });
-
-    // Player controls
-    els.playerToggle.addEventListener('click', () => {
+    document.getElementById('player-toggle').addEventListener('click', () => {
       if (!audioCtx) return;
-      if (audioCtx.state === 'running') {
-        audioCtx.suspend();
-        els.playerToggle.textContent = '▶';
-        document.querySelectorAll('.wave-bar').forEach(b => b.classList.add('paused'));
-      } else {
-        audioCtx.resume();
-        els.playerToggle.textContent = '⏸';
-        document.querySelectorAll('.wave-bar').forEach(b => b.classList.remove('paused'));
-      }
+      if (audioCtx.state==='running') { audioCtx.suspend(); document.getElementById('player-toggle').textContent='▶'; document.querySelectorAll('.wave-bar').forEach(b=>b.classList.add('paused')); }
+      else { audioCtx.resume(); document.getElementById('player-toggle').textContent='⏸'; document.querySelectorAll('.wave-bar').forEach(b=>b.classList.remove('paused')); }
     });
-
-    els.playerVolume.addEventListener('input', () => {
-      setVolume(els.playerVolume.value / 100);
-    });
-
+    document.getElementById('player-volume').addEventListener('input', () => setVolume(document.getElementById('player-volume').value / 100));
     document.getElementById('player-close').addEventListener('click', closeSensoryPlayer);
+
+    // Beta
+    document.getElementById('beta-save-btn').addEventListener('click', saveBeta);
+
+    // Narrative
+    document.getElementById('narrative-save-btn').addEventListener('click', saveNarrative);
+
+    // Talent
+    document.getElementById('talent-save-btn').addEventListener('click', saveTalent);
+
+    // Lesson
+    document.getElementById('lesson-forge-btn').addEventListener('click', forgeLesson);
+    document.getElementById('lesson-retry-btn').addEventListener('click', resetLesson);
+
+    // Perfectionism
+    document.getElementById('perf-start-btn').addEventListener('click', startPerfectionism);
+    document.getElementById('perf-done-btn').addEventListener('click', () => completePerfectionism(true));
+    document.getElementById('perf-continue-btn').addEventListener('click', () => { document.getElementById('perf-alert').style.display = 'none'; });
+    document.getElementById('perf-reset-btn').addEventListener('click', resetPerfectionism);
+
+    // Values
+    ['vs1','vs2','vs3','vs4','vs5'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => { document.getElementById(id+'-score').textContent = document.getElementById(id).value; });
+    });
+    document.getElementById('values-check-btn').addEventListener('click', checkValues);
+    document.getElementById('values-retry-btn').addEventListener('click', resetValues);
 
     // Ritual
     document.getElementById('ritual-begin-btn').addEventListener('click', startRitualStep1);
     document.getElementById('ritual-step1-next').addEventListener('click', startRitualStep2);
     document.getElementById('ritual-step2-next').addEventListener('click', startRitualStep3);
-    document.getElementById('ritual-skip-immersion').addEventListener('click', () => {
-      stopTimer();
-      stopAudio();
-      startRitualStep4();
+    document.getElementById('ritual-skip-immersion').addEventListener('click', () => { stopTimer(); stopAudio(); startRitualStep4(); });
+    document.getElementById('ritual-goodnight-btn').addEventListener('click', () => showScreen('home'));
+
+    // Side-by-Side
+    document.getElementById('sbs-shuffle-btn').addEventListener('click', shuffleSBSQuestion);
+    document.getElementById('sbs-question-card').addEventListener('click', shuffleSBSQuestion);
+    document.getElementById('sbs-start-btn').addEventListener('click', startSideBySide);
+    document.getElementById('sbs-end-btn').addEventListener('click', completeSideBySide);
+
+    // M78 weight
+    document.getElementById('m78-save-btn').addEventListener('click', () => {
+      const v = parseFloat(document.getElementById('m78-weight-input').value);
+      if (!v || v < 50 || v > 120) return;
+      const items = getJSON(STORAGE.weights, []);
+      items.push({ date: getTodayStr(), kg: v });
+      setJSON(STORAGE.weights, items);
+      document.getElementById('m78-weight-input').value = '';
+      updateHome();
     });
-    document.getElementById('ritual-goodnight-btn').addEventListener('click', () => {
-      showScreen('home');
-    });
+
+    // HT Counter
+    document.getElementById('ht-tech-btn').addEventListener('click', () => toggleHT('tech'));
+    document.getElementById('ht-touch-btn').addEventListener('click', () => toggleHT('touch'));
 
     // Audio init on first interaction
     document.addEventListener('click', () => { if (!audioCtx) initAudio(); }, { once: true });
-
-    // Visibility change - recalculate timer on wake
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && timerInterval) {
-        // Timer recalculates via Date.now() on next tick, so no action needed
-      }
-    });
   }
 
-  // ===== 13. INIT =====
+  // ===== 21. INIT =====
 
   document.addEventListener('DOMContentLoaded', () => {
-    cacheDom();
+    // Cache screens
+    ['home', 'recovery', 'journal', 'practice', 'ritual'].forEach(s => {
+      screens[s] = document.getElementById('screen-' + s);
+    });
     initEvents();
     showScreen('home');
-
-    // Register service worker
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 
 })();

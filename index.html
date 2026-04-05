@@ -23,334 +23,388 @@
         <h1 class="home-greeting" id="home-greeting"></h1>
       </header>
 
+      <!-- Stats -->
       <div class="home-status-card">
-        <div class="status-item">
-          <span class="status-value" id="home-recovery-count">0</span>
-          <span class="status-label">回復</span>
-        </div>
-        <div class="status-item">
-          <span class="status-value" id="home-dmn-count">0</span>
-          <span class="status-label">DMN</span>
-        </div>
-        <div class="status-item">
-          <span class="status-value" id="home-streak">0</span>
-          <span class="status-label">連続夜</span>
+        <div class="status-item"><span class="status-value" id="home-recovery-count">0</span><span class="status-label">回復</span></div>
+        <div class="status-item"><span class="status-value" id="home-output-count">0</span><span class="status-label">出力</span></div>
+        <div class="status-item"><span class="status-value" id="home-streak">0</span><span class="status-label">連続夜</span></div>
+      </div>
+
+      <!-- Mission 78 Widget -->
+      <div class="home-widget" id="home-m78-widget">
+        <div class="widget-header"><span>🏔️ Mission 78</span><span class="widget-value" id="m78-current">--</span><span class="widget-unit">kg → 78kg</span></div>
+        <div class="m78-bar-wrap"><div class="m78-bar" id="m78-bar"></div></div>
+        <div class="m78-input-row">
+          <input type="number" id="m78-weight-input" class="mini-input" placeholder="今日の体重" step="0.1" inputmode="decimal">
+          <button class="btn btn-orchid btn-sm" id="m78-save-btn">記録</button>
         </div>
       </div>
 
-      <div class="home-modules">
-        <button class="module-card" data-screen="recovery">
-          <span class="module-icon">🌿</span>
-          <span class="module-name">マイクロ回復</span>
-          <span class="module-desc">疲労を処方で癒す</span>
-        </button>
-        <button class="module-card" data-screen="dmn">
-          <span class="module-icon">✨</span>
-          <span class="module-name">DMN起動</span>
-          <span class="module-desc">脳を解放する</span>
-        </button>
-        <button class="module-card" data-screen="sensory">
-          <span class="module-icon">🎧</span>
-          <span class="module-name">感覚ライブラリ</span>
-          <span class="module-desc">音で回復する</span>
-        </button>
-        <button class="module-card" data-screen="ritual">
-          <span class="module-icon">🌙</span>
-          <span class="module-name">夜の儀式</span>
-          <span class="module-desc">温室に入る</span>
-        </button>
+      <!-- HT Ratio -->
+      <div class="home-widget" id="home-ht-widget">
+        <div class="widget-header"><span>⚡ High-Touch率</span><span class="widget-value" id="ht-ratio">--%</span></div>
+        <div class="ht-toggles">
+          <button class="ht-btn" id="ht-tech-btn" data-mode="tech">💻 High-Tech</button>
+          <button class="ht-btn" id="ht-touch-btn" data-mode="touch">🤝 High-Touch</button>
+        </div>
+        <p class="ht-status" id="ht-status">タップして計測開始</p>
       </div>
 
+      <!-- Reminder -->
       <div class="home-reminder" id="home-reminder" style="display:none;">
         <p>🌙 夜の儀式の時間が近づいています</p>
         <button class="btn btn-warm" data-screen="ritual">儀式を始める</button>
       </div>
 
-      <div class="home-recent" id="home-recent">
+      <!-- Recent -->
+      <div class="home-recent">
         <h3 class="section-title">最近のアクティビティ</h3>
         <div id="home-recent-list" class="recent-list"></div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== RECOVERY ==================== -->
+  <!-- ==================== RECOVERY (Hub) ==================== -->
   <div id="screen-recovery" class="screen">
     <div class="screen-scroll">
-      <!-- Assessment -->
-      <div id="recovery-assess" class="recovery-phase">
-        <button class="back-btn" data-screen="home">← 戻る</button>
+      <!-- Hub -->
+      <div id="recovery-hub" class="hub-view">
+        <h2 class="screen-title">🌿 回復</h2>
+        <p class="screen-subtitle">エネルギーを守り、回復する</p>
+        <div class="hub-cards">
+          <button class="hub-card" data-sub="micro"><span class="hub-icon">🌿</span><span class="hub-name">マイクロ回復</span><span class="hub-desc">100の処方から最適な回復を</span></button>
+          <button class="hub-card" data-sub="dmn"><span class="hub-icon">✨</span><span class="hub-name">DMN起動</span><span class="hub-desc">脳のデフォルトモードを起動</span></button>
+          <button class="hub-card" data-sub="sensory"><span class="hub-icon">🎧</span><span class="hub-name">感覚ライブラリ</span><span class="hub-desc">音で回復する</span></button>
+        </div>
+      </div>
+
+      <!-- Micro Recovery: Assess -->
+      <div id="sub-micro" class="sub-view" style="display:none;">
+        <button class="back-btn sub-back" data-hub="recovery-hub">← 回復メニュー</button>
         <h2 class="screen-title">🌿 マイクロ回復</h2>
         <p class="screen-subtitle">今のあなたの状態を教えてください</p>
-
-        <div class="assess-group">
-          <label class="assess-label">今の疲労度は？</label>
-          <div class="option-group" data-field="fatigue">
-            <button class="option-btn" data-value="low">軽い</button>
-            <button class="option-btn" data-value="mid">中くらい</button>
-            <button class="option-btn" data-value="high">重い</button>
-          </div>
+        <div id="recovery-assess">
+          <div class="assess-group"><label class="assess-label">今の疲労度は？</label><div class="option-group" data-field="fatigue"><button class="option-btn" data-value="low">軽い</button><button class="option-btn" data-value="mid">中くらい</button><button class="option-btn" data-value="high">重い</button></div></div>
+          <div class="assess-group"><label class="assess-label">最後の休憩から？</label><div class="option-group" data-field="elapsed"><button class="option-btn" data-value="short">1時間未満</button><button class="option-btn" data-value="mid">1〜2時間</button><button class="option-btn" data-value="long">2時間以上</button></div></div>
+          <div class="assess-group"><label class="assess-label">身体に痛みは？</label><div class="option-group" data-field="pain"><button class="option-btn" data-value="none">なし</button><button class="option-btn" data-value="some">少し</button><button class="option-btn" data-value="severe">つらい</button></div></div>
+          <button class="btn btn-orchid btn-lg" id="recovery-prescribe-btn" disabled>処方を見る</button>
         </div>
-
-        <div class="assess-group">
-          <label class="assess-label">最後の休憩から？</label>
-          <div class="option-group" data-field="elapsed">
-            <button class="option-btn" data-value="short">1時間未満</button>
-            <button class="option-btn" data-value="mid">1〜2時間</button>
-            <button class="option-btn" data-value="long">2時間以上</button>
-          </div>
+        <!-- Prescription -->
+        <div id="recovery-prescription" style="display:none;">
+          <h2 class="screen-title" id="rx-title"></h2>
+          <p class="rx-description" id="rx-description"></p>
+          <div class="rx-meta"><span class="rx-icon" id="rx-icon"></span><span class="rx-duration" id="rx-duration"></span></div>
+          <button class="btn btn-orchid btn-lg" id="recovery-start-btn">始める</button>
+          <button class="btn btn-ghost" id="recovery-reroll-btn">別の処方を見る</button>
         </div>
-
-        <div class="assess-group">
-          <label class="assess-label">身体に痛みは？</label>
-          <div class="option-group" data-field="pain">
-            <button class="option-btn" data-value="none">なし</button>
-            <button class="option-btn" data-value="some">少し</button>
-            <button class="option-btn" data-value="severe">つらい</button>
-          </div>
+        <!-- Timer -->
+        <div id="recovery-session" class="session-phase" style="display:none;">
+          <div class="timer-container"><svg class="timer-ring" viewBox="0 0 200 200"><circle class="timer-ring-bg" cx="100" cy="100" r="90"/><circle class="timer-ring-fill" id="recovery-ring" cx="100" cy="100" r="90"/></svg><div class="timer-inner"><span class="timer-time" id="recovery-timer-time">0:00</span><span class="timer-label" id="recovery-timer-label"></span></div></div>
+          <div id="recovery-breathing" class="breathing-guide" style="display:none;"><div class="breathing-circle" id="breathing-circle"></div><p class="breathing-text" id="breathing-text"></p></div>
+          <div id="recovery-stretch" class="stretch-guide" style="display:none;"><h3 class="stretch-name" id="stretch-name"></h3><p class="stretch-desc" id="stretch-desc"></p><p class="stretch-counter" id="stretch-counter"></p><button class="btn btn-ghost btn-sm" id="stretch-next-btn">次のステップ →</button></div>
+          <button class="btn btn-ghost session-stop-btn" id="recovery-stop-btn">終了する</button>
         </div>
-
-        <button class="btn btn-orchid btn-lg" id="recovery-prescribe-btn" disabled>処方を見る</button>
+        <!-- Complete -->
+        <div id="recovery-complete" style="display:none;">
+          <div class="complete-icon">✨</div><h2 class="complete-title">お疲れさまでした</h2><p class="complete-msg" id="recovery-complete-msg"></p>
+          <button class="btn btn-orchid" data-sub-back="recovery-hub">ホームへ戻る</button>
+        </div>
       </div>
 
-      <!-- Prescription -->
-      <div id="recovery-prescription" class="recovery-phase" style="display:none;">
-        <h2 class="screen-title" id="rx-title"></h2>
-        <p class="rx-description" id="rx-description"></p>
-        <div class="rx-meta">
-          <span class="rx-icon" id="rx-icon"></span>
-          <span class="rx-duration" id="rx-duration"></span>
-        </div>
-        <button class="btn btn-orchid btn-lg" id="recovery-start-btn">始める</button>
-        <button class="btn btn-ghost" id="recovery-reroll-btn">別の処方を見る</button>
-      </div>
-
-      <!-- Timer Session -->
-      <div id="recovery-session" class="recovery-phase session-phase" style="display:none;">
-        <div class="timer-container">
-          <svg class="timer-ring" viewBox="0 0 200 200">
-            <circle class="timer-ring-bg" cx="100" cy="100" r="90" />
-            <circle class="timer-ring-fill" id="recovery-ring" cx="100" cy="100" r="90" />
-          </svg>
-          <div class="timer-inner">
-            <span class="timer-time" id="recovery-timer-time">0:00</span>
-            <span class="timer-label" id="recovery-timer-label"></span>
-          </div>
-        </div>
-        <!-- Breathing guide overlay -->
-        <div id="recovery-breathing" class="breathing-guide" style="display:none;">
-          <div class="breathing-circle" id="breathing-circle"></div>
-          <p class="breathing-text" id="breathing-text"></p>
-        </div>
-        <!-- Stretch guide overlay -->
-        <div id="recovery-stretch" class="stretch-guide" style="display:none;">
-          <h3 class="stretch-name" id="stretch-name"></h3>
-          <p class="stretch-desc" id="stretch-desc"></p>
-          <p class="stretch-counter" id="stretch-counter"></p>
-          <button class="btn btn-ghost btn-sm" id="stretch-next-btn">次のステップ →</button>
-        </div>
-        <button class="btn btn-ghost session-stop-btn" id="recovery-stop-btn">終了する</button>
-      </div>
-
-      <!-- Complete -->
-      <div id="recovery-complete" class="recovery-phase" style="display:none;">
-        <div class="complete-icon">✨</div>
-        <h2 class="complete-title">お疲れさまでした</h2>
-        <p class="complete-msg" id="recovery-complete-msg"></p>
-        <button class="btn btn-orchid" data-screen="home">ホームへ戻る</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== DMN ==================== -->
-  <div id="screen-dmn" class="screen">
-    <div class="screen-scroll">
-      <!-- Mode Select -->
-      <div id="dmn-modes" class="dmn-phase">
-        <button class="back-btn" data-screen="home">← 戻る</button>
+      <!-- DMN -->
+      <div id="sub-dmn" class="sub-view" style="display:none;">
+        <button class="back-btn sub-back" data-hub="recovery-hub">← 回復メニュー</button>
         <h2 class="screen-title">✨ DMN起動装置</h2>
         <p class="screen-subtitle">脳のデフォルトモードを起動します</p>
-
-        <div class="dmn-mode-cards">
-          <button class="dmn-mode-card" data-mode="bath">
-            <span class="dmn-mode-icon">🛁</span>
-            <span class="dmn-mode-name">入浴モード</span>
-            <span class="dmn-mode-time">20〜30分</span>
-            <span class="dmn-mode-desc">お風呂で脳を解放する</span>
-          </button>
-          <button class="dmn-mode-card" data-mode="commute">
-            <span class="dmn-mode-icon">🚃</span>
-            <span class="dmn-mode-name">通勤モード</span>
-            <span class="dmn-mode-time">15〜60分</span>
-            <span class="dmn-mode-desc">移動を内省の時間に</span>
-          </button>
-          <button class="dmn-mode-card" data-mode="presleep">
-            <span class="dmn-mode-icon">🌙</span>
-            <span class="dmn-mode-name">就寝前モード</span>
-            <span class="dmn-mode-time">10〜15分</span>
-            <span class="dmn-mode-desc">静かに今日を閉じる</span>
-          </button>
+        <div id="dmn-modes">
+          <div class="dmn-mode-cards">
+            <button class="dmn-mode-card" data-mode="bath"><span class="dmn-mode-icon">🛁</span><span class="dmn-mode-name">入浴モード</span><span class="dmn-mode-time">20〜30分</span><span class="dmn-mode-desc">お風呂で脳を解放する</span></button>
+            <button class="dmn-mode-card" data-mode="commute"><span class="dmn-mode-icon">🚃</span><span class="dmn-mode-name">通勤モード</span><span class="dmn-mode-time">15〜60分</span><span class="dmn-mode-desc">移動を内省の時間に</span></button>
+            <button class="dmn-mode-card" data-mode="presleep"><span class="dmn-mode-icon">🌙</span><span class="dmn-mode-name">就寝前モード</span><span class="dmn-mode-time">10〜15分</span><span class="dmn-mode-desc">静かに今日を閉じる</span></button>
+          </div>
         </div>
+        <div id="dmn-config" style="display:none;">
+          <button class="back-btn" id="dmn-config-back">← モード選択</button>
+          <h2 class="screen-title" id="dmn-config-title"></h2>
+          <div class="config-group"><label class="assess-label">時間</label><div class="option-group" id="dmn-time-options" data-field="dmn-time"></div></div>
+          <div class="config-group"><label class="assess-label">サウンドスケープ</label><div class="sound-select" id="dmn-sound-select"></div></div>
+          <div class="config-group" id="dmn-goodthings-toggle-wrap"><label class="toggle-label"><input type="checkbox" id="dmn-goodthings-toggle" checked><span>3つの良いことを記録する</span></label></div>
+          <button class="btn btn-orchid btn-lg" id="dmn-start-btn">セッション開始</button>
+        </div>
+        <div id="dmn-session" class="session-phase" style="display:none;">
+          <div class="session-minimal"><p class="session-sound-name" id="dmn-sound-name"></p><span class="session-timer" id="dmn-session-timer">0:00</span></div>
+          <div class="session-controls"><button class="btn btn-ghost btn-sm" id="dmn-pause-btn">⏸ 一時停止</button><button class="btn btn-ghost btn-sm" id="dmn-end-btn">終了する</button></div>
+        </div>
+        <div id="dmn-goodthings" style="display:none;">
+          <h2 class="screen-title">今日の3つの良いこと</h2><p class="screen-subtitle">今日あった良いことを思い出してください</p>
+          <div class="goodthings-inputs"><input type="text" class="goodthing-input" id="gt-1" placeholder="生徒が笑った"><input type="text" class="goodthing-input" id="gt-2" placeholder="空が青かった"><input type="text" class="goodthing-input" id="gt-3" placeholder="由香の料理が美味しかった"></div>
+          <button class="btn btn-orchid btn-lg" id="dmn-gt-done-btn">完了</button><button class="btn btn-ghost" id="dmn-gt-skip-btn">スキップ</button>
+        </div>
+        <div id="dmn-complete" style="display:none;"><div class="complete-icon">🧘</div><h2 class="complete-title">お疲れさまでした</h2><p class="complete-msg">DMNが活性化されました。</p><button class="btn btn-orchid" data-sub-back="recovery-hub">戻る</button></div>
       </div>
 
-      <!-- Config -->
-      <div id="dmn-config" class="dmn-phase" style="display:none;">
-        <button class="back-btn" id="dmn-config-back">← モード選択</button>
-        <h2 class="screen-title" id="dmn-config-title"></h2>
-
-        <div class="config-group">
-          <label class="assess-label">時間</label>
-          <div class="option-group" id="dmn-time-options" data-field="dmn-time"></div>
-        </div>
-
-        <div class="config-group">
-          <label class="assess-label">サウンドスケープ</label>
-          <div class="sound-select" id="dmn-sound-select"></div>
-        </div>
-
-        <div class="config-group" id="dmn-goodthings-toggle-wrap">
-          <label class="toggle-label">
-            <input type="checkbox" id="dmn-goodthings-toggle" checked>
-            <span>3つの良いことを記録する</span>
-          </label>
-        </div>
-
-        <button class="btn btn-orchid btn-lg" id="dmn-start-btn">セッション開始</button>
-      </div>
-
-      <!-- Session -->
-      <div id="dmn-session" class="dmn-phase session-phase" style="display:none;">
-        <div class="session-minimal">
-          <p class="session-sound-name" id="dmn-sound-name"></p>
-          <span class="session-timer" id="dmn-session-timer">0:00</span>
-        </div>
-        <div class="session-controls" id="dmn-controls">
-          <button class="btn btn-ghost btn-sm" id="dmn-pause-btn">⏸ 一時停止</button>
-          <button class="btn btn-ghost btn-sm" id="dmn-end-btn">終了する</button>
-        </div>
-      </div>
-
-      <!-- Good Things -->
-      <div id="dmn-goodthings" class="dmn-phase" style="display:none;">
-        <h2 class="screen-title">今日の3つの良いこと</h2>
-        <p class="screen-subtitle">今日あった良いことを思い出してください</p>
-        <div class="goodthings-inputs">
-          <input type="text" class="goodthing-input" id="gt-1" placeholder="生徒が笑った">
-          <input type="text" class="goodthing-input" id="gt-2" placeholder="空が青かった">
-          <input type="text" class="goodthing-input" id="gt-3" placeholder="由香の料理が美味しかった">
-        </div>
-        <button class="btn btn-orchid btn-lg" id="dmn-gt-done-btn">完了</button>
-        <button class="btn btn-ghost" id="dmn-gt-skip-btn">スキップ</button>
-      </div>
-
-      <!-- Complete -->
-      <div id="dmn-complete" class="dmn-phase" style="display:none;">
-        <div class="complete-icon">🧘</div>
-        <h2 class="complete-title">お疲れさまでした</h2>
-        <p class="complete-msg">DMNが活性化されました。<br>情報が知恵に変わっていきます。</p>
-        <button class="btn btn-orchid" data-screen="home">ホームへ戻る</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== SENSORY ==================== -->
-  <div id="screen-sensory" class="screen">
-    <div class="screen-scroll">
-      <div id="sensory-browse">
-        <button class="back-btn" data-screen="home">← 戻る</button>
+      <!-- Sensory -->
+      <div id="sub-sensory" class="sub-view" style="display:none;">
+        <button class="back-btn sub-back" data-hub="recovery-hub">← 回復メニュー</button>
         <h2 class="screen-title">🎧 感覚のライブラリ</h2>
-
-        <div class="sensory-filters" id="sensory-filters">
-          <button class="filter-btn active" data-filter="all">すべて</button>
-          <button class="filter-btn" data-filter="depleted">🔴 枯渇</button>
-          <button class="filter-btn" data-filter="recovering">🟡 回復中</button>
-          <button class="filter-btn" data-filter="stable">🟢 安定</button>
-          <button class="filter-btn" data-filter="transition">🔵 移行</button>
-          <button class="filter-btn" data-filter="favorite">⭐</button>
+        <div id="sensory-browse">
+          <div class="sensory-filters" id="sensory-filters">
+            <button class="filter-btn active" data-filter="all">すべて</button><button class="filter-btn" data-filter="depleted">🔴 枯渇</button><button class="filter-btn" data-filter="recovering">🟡 回復中</button><button class="filter-btn" data-filter="stable">🟢 安定</button><button class="filter-btn" data-filter="transition">🔵 移行</button><button class="filter-btn" data-filter="favorite">⭐</button>
+          </div>
+          <div class="sensory-catalog" id="sensory-catalog"></div>
         </div>
-
-        <div class="sensory-catalog" id="sensory-catalog"></div>
-      </div>
-
-      <!-- Player -->
-      <div id="sensory-player" style="display:none;">
-        <div class="player-bg">
-          <div class="player-wave" id="player-wave"></div>
-          <p class="player-name" id="player-name"></p>
-          <p class="player-timer" id="player-timer"></p>
-          <div class="player-controls">
-            <button class="player-btn" id="player-toggle">⏸</button>
+        <div id="sensory-player" style="display:none;">
+          <div class="player-bg">
+            <div class="player-wave" id="player-wave"></div><p class="player-name" id="player-name"></p><p class="player-timer" id="player-timer"></p>
+            <div class="player-controls"><button class="player-btn" id="player-toggle">⏸</button></div>
+            <div class="player-volume"><span>🔈</span><input type="range" id="player-volume" min="0" max="100" value="70" class="volume-slider"><span>🔊</span></div>
+            <button class="btn btn-ghost" id="player-close">閉じる</button>
           </div>
-          <div class="player-volume">
-            <span>🔈</span>
-            <input type="range" id="player-volume" min="0" max="100" value="70" class="volume-slider">
-            <span>🔊</span>
-          </div>
-          <button class="btn btn-ghost" id="player-close">閉じる</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== RITUAL ==================== -->
+  <!-- ==================== JOURNAL (Hub) ==================== -->
+  <div id="screen-journal" class="screen">
+    <div class="screen-scroll">
+      <div id="journal-hub" class="hub-view">
+        <h2 class="screen-title">📝 記録</h2>
+        <p class="screen-subtitle">アウトプットを記録し、物語を紡ぐ</p>
+        <div class="hub-cards">
+          <button class="hub-card" data-sub="beta"><span class="hub-icon">🚀</span><span class="hub-name">β版の自分</span><span class="hub-desc">小さなアウトプットを記録する</span></button>
+          <button class="hub-card" data-sub="narrative"><span class="hub-icon">📖</span><span class="hub-name">物語日記</span><span class="hub-desc">人生の物語を編む</span></button>
+          <button class="hub-card" data-sub="talent"><span class="hub-icon">🌟</span><span class="hub-name">生徒才能発見</span><span class="hub-desc">光った瞬間を記録する</span></button>
+        </div>
+      </div>
+
+      <!-- β版の自分 -->
+      <div id="sub-beta" class="sub-view" style="display:none;">
+        <button class="back-btn sub-back" data-hub="journal-hub">← 記録メニュー</button>
+        <h2 class="screen-title">🚀 β版の自分</h2>
+        <p class="screen-subtitle">完璧じゃなくていい。出したことに価値がある。</p>
+        <div class="journal-add">
+          <textarea class="journal-textarea" id="beta-text" placeholder="今日出したアウトプットを記録...&#10;（SNS投稿、授業改善案、同僚への提案、メモ...何でもOK）" rows="3"></textarea>
+          <div class="option-group" data-field="beta-cat">
+            <button class="option-btn" data-value="teach">授業</button>
+            <button class="option-btn" data-value="write">執筆</button>
+            <button class="option-btn" data-value="idea">提案</button>
+            <button class="option-btn" data-value="other">その他</button>
+          </div>
+          <button class="btn btn-orchid" id="beta-save-btn">β版リリース 🚀</button>
+        </div>
+        <h3 class="section-title" style="margin-top:24px;">リリース履歴</h3>
+        <div id="beta-list" class="journal-list"></div>
+      </div>
+
+      <!-- 物語日記 -->
+      <div id="sub-narrative" class="sub-view" style="display:none;">
+        <button class="back-btn sub-back" data-hub="journal-hub">← 記録メニュー</button>
+        <h2 class="screen-title">📖 物語日記</h2>
+        <p class="screen-subtitle">今日の出来事を、人生の物語に繋げる</p>
+        <div class="journal-add">
+          <textarea class="journal-textarea" id="narrative-text" placeholder="今日あったこと、感じたこと、気づいたこと..." rows="4"></textarea>
+          <label class="assess-label">この経験が共鳴するフェーズは？</label>
+          <div class="option-group phase-tags" data-field="narrative-phase">
+            <button class="option-btn" data-value="rugby">🏉 ラグビー</button>
+            <button class="option-btn" data-value="at">🥾 AT</button>
+            <button class="option-btn" data-value="katata">🏫 堅田</button>
+            <button class="option-btn" data-value="yawata">🤝 八幡西</button>
+            <button class="option-btn" data-value="ouji">✨ 皇子山</button>
+            <button class="option-btn" data-value="nl">🇳🇱 オランダ</button>
+          </div>
+          <button class="btn btn-orchid" id="narrative-save-btn">記録する</button>
+        </div>
+        <h3 class="section-title" style="margin-top:24px;">物語のタイムライン</h3>
+        <div id="narrative-list" class="journal-list"></div>
+      </div>
+
+      <!-- 生徒才能発見記録 -->
+      <div id="sub-talent" class="sub-view" style="display:none;">
+        <button class="back-btn sub-back" data-hub="journal-hub">← 記録メニュー</button>
+        <h2 class="screen-title">🌟 生徒才能発見</h2>
+        <p class="screen-subtitle">一人ひとりの光った瞬間を逃さない</p>
+        <div class="journal-add">
+          <input type="text" class="goodthing-input" id="talent-student" placeholder="生徒の名前（イニシャルでもOK）">
+          <textarea class="journal-textarea" id="talent-text" placeholder="何が光っていた？どんな場面で？" rows="3"></textarea>
+          <button class="btn btn-orchid" id="talent-save-btn">記録する</button>
+        </div>
+        <h3 class="section-title" style="margin-top:24px;">発見の記録</h3>
+        <div id="talent-list" class="journal-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRACTICE (Hub) ==================== -->
+  <div id="screen-practice" class="screen">
+    <div class="screen-scroll">
+      <div id="practice-hub" class="hub-view">
+        <h2 class="screen-title">🔧 実践</h2>
+        <p class="screen-subtitle">プロフェッショナルとしての武器を磨く</p>
+        <div class="hub-cards">
+          <button class="hub-card" data-sub="lesson"><span class="hub-icon">⚒️</span><span class="hub-name">授業の鍛冶場</span><span class="hub-desc">アイデアを構造化する</span></button>
+          <button class="hub-card" data-sub="perfectionism"><span class="hub-icon">⏱️</span><span class="hub-name">完璧主義遮断器</span><span class="hub-desc">80点で十分と知る</span></button>
+          <button class="hub-card" data-sub="values"><span class="hub-icon">🧭</span><span class="hub-name">価値観整合チェッカー</span><span class="hub-desc">自分の核で判断する</span></button>
+        </div>
+      </div>
+
+      <!-- 授業の鍛冶場 -->
+      <div id="sub-lesson" class="sub-view" style="display:none;">
+        <button class="back-btn sub-back" data-hub="practice-hub">← 実践メニュー</button>
+        <h2 class="screen-title">⚒️ 授業の鍛冶場</h2>
+        <p class="screen-subtitle">授業のタネを、構造化された骨格に鍛え上げる</p>
+        <div id="lesson-input">
+          <textarea class="journal-textarea" id="lesson-idea" placeholder="授業のタネ（ラフなアイデア、思いつき、やりたいこと...）" rows="4"></textarea>
+          <label class="assess-label">フレームワーク</label>
+          <div class="option-group" data-field="lesson-fw">
+            <button class="option-btn selected" data-value="pbl">PBL</button>
+            <button class="option-btn" data-value="jena">イエナ</button>
+            <button class="option-btn" data-value="inquiry">探究</button>
+          </div>
+          <button class="btn btn-orchid btn-lg" id="lesson-forge-btn">鍛造する ⚒️</button>
+        </div>
+        <div id="lesson-result" style="display:none;">
+          <div class="lesson-output" id="lesson-output"></div>
+          <button class="btn btn-ghost" id="lesson-retry-btn">別のアイデアを鍛造</button>
+        </div>
+        <h3 class="section-title" style="margin-top:24px;">過去の鍛造物</h3>
+        <div id="lesson-list" class="journal-list"></div>
+      </div>
+
+      <!-- 完璧主義遮断器 -->
+      <div id="sub-perfectionism" class="sub-view" style="display:none;">
+        <button class="back-btn sub-back" data-hub="practice-hub">← 実践メニュー</button>
+        <h2 class="screen-title">⏱️ 完璧主義遮断器</h2>
+        <p class="screen-subtitle">β版リリースの精神で、80点で止める</p>
+        <div id="perf-setup">
+          <input type="text" class="goodthing-input" id="perf-task" placeholder="今からやるタスク名">
+          <label class="assess-label">予定時間</label>
+          <div class="option-group" data-field="perf-time">
+            <button class="option-btn" data-value="15">15分</button>
+            <button class="option-btn selected" data-value="30">30分</button>
+            <button class="option-btn" data-value="60">60分</button>
+            <button class="option-btn" data-value="90">90分</button>
+          </div>
+          <button class="btn btn-orchid btn-lg" id="perf-start-btn">開始する</button>
+        </div>
+        <div id="perf-timer" class="session-phase" style="display:none;">
+          <p class="perf-task-name" id="perf-task-display"></p>
+          <div class="timer-container"><svg class="timer-ring" viewBox="0 0 200 200"><circle class="timer-ring-bg" cx="100" cy="100" r="90"/><circle class="timer-ring-fill" id="perf-ring" cx="100" cy="100" r="90"/></svg><div class="timer-inner"><span class="timer-time" id="perf-timer-time">0:00</span><span class="timer-label" id="perf-timer-label">作業中</span></div></div>
+          <div id="perf-alert" class="perf-alert" style="display:none;">
+            <p class="perf-alert-text">⚡ 80%到達。ここで止めても十分です。</p>
+            <p class="perf-alert-sub">「β版として社会にリリースし続けることこそが、あなたの本来の機能です。」</p>
+          </div>
+          <div class="session-controls">
+            <button class="btn btn-green btn-sm" id="perf-done-btn">✅ 80点でリリース</button>
+            <button class="btn btn-ghost btn-sm" id="perf-continue-btn">続ける</button>
+          </div>
+        </div>
+        <div id="perf-complete" style="display:none;">
+          <div class="complete-icon">🎯</div><h2 class="complete-title">タスク完了</h2><p class="complete-msg" id="perf-complete-msg"></p>
+          <button class="btn btn-orchid" id="perf-reset-btn">新しいタスク</button>
+        </div>
+      </div>
+
+      <!-- 価値観整合チェッカー -->
+      <div id="sub-values" class="sub-view" style="display:none;">
+        <button class="back-btn sub-back" data-hub="practice-hub">← 実践メニュー</button>
+        <h2 class="screen-title">🧭 価値観整合チェッカー</h2>
+        <p class="screen-subtitle">大きな決断を、自分の核で検証する</p>
+        <div id="values-input">
+          <input type="text" class="goodthing-input" id="values-decision" placeholder="検討中の決断や選択肢...">
+          <div class="values-sliders">
+            <div class="values-slider-group">
+              <label class="assess-label">🔥 逃げずに飛び込む <span class="values-score" id="vs1-score">5</span>/10</label>
+              <input type="range" class="vas-slider" id="vs1" min="0" max="10" value="5">
+            </div>
+            <div class="values-slider-group">
+              <label class="assess-label">💛 人を愛でる・聴く <span class="values-score" id="vs2-score">5</span>/10</label>
+              <input type="range" class="vas-slider" id="vs2" min="0" max="10" value="5">
+            </div>
+            <div class="values-slider-group">
+              <label class="assess-label">🌿 シンプルと余白 <span class="values-score" id="vs3-score">5</span>/10</label>
+              <input type="range" class="vas-slider" id="vs3" min="0" max="10" value="5">
+            </div>
+            <div class="values-slider-group">
+              <label class="assess-label">🎓 学びの主体性 <span class="values-score" id="vs4-score">5</span>/10</label>
+              <input type="range" class="vas-slider" id="vs4" min="0" max="10" value="5">
+            </div>
+            <div class="values-slider-group">
+              <label class="assess-label">🤝 協働と共創 <span class="values-score" id="vs5-score">5</span>/10</label>
+              <input type="range" class="vas-slider" id="vs5" min="0" max="10" value="5">
+            </div>
+          </div>
+          <button class="btn btn-orchid btn-lg" id="values-check-btn">検証する</button>
+        </div>
+        <div id="values-result" style="display:none;">
+          <div class="values-total"><span class="values-total-label">整合度</span><span class="values-total-score" id="values-total"></span><span class="values-total-max">/50</span></div>
+          <div class="values-verdict" id="values-verdict"></div>
+          <div class="values-bars" id="values-bars"></div>
+          <button class="btn btn-ghost" id="values-retry-btn">別の決断を検証</button>
+        </div>
+        <h3 class="section-title" style="margin-top:24px;">過去の検証</h3>
+        <div id="values-list" class="journal-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RITUAL (Hub) ==================== -->
   <div id="screen-ritual" class="screen">
     <div class="screen-scroll">
-      <!-- Step 0: Entry -->
-      <div id="ritual-entry" class="ritual-phase">
-        <button class="back-btn" data-screen="home">← 戻る</button>
-        <h2 class="screen-title">🌙 夜の儀式</h2>
-        <p class="screen-subtitle">鉄のカーテンの向こう側へ</p>
-        <div class="ritual-streak-display">
-          <span class="streak-flame">🔥</span>
-          <span class="streak-count" id="ritual-streak-display">0</span>
-          <span class="streak-label">日連続</span>
-        </div>
-        <button class="btn btn-warm btn-lg" id="ritual-begin-btn">儀式を始める</button>
-      </div>
-
-      <!-- Step 1: Prepare -->
-      <div id="ritual-step1" class="ritual-phase ritual-warm" style="display:none;">
-        <div class="ritual-prepare">
-          <p class="ritual-date" id="ritual-date"></p>
-          <h2 class="ritual-message">今日も一日、<br>お疲れさまでした。</h2>
-          <p class="ritual-sub">これから、あなたの温室に入ります。</p>
-          <button class="btn btn-warm btn-lg" id="ritual-step1-next">始める</button>
+      <div id="ritual-hub" class="hub-view">
+        <h2 class="screen-title">🌙 儀式</h2>
+        <p class="screen-subtitle">温室に入り、大切な人と過ごす</p>
+        <div class="hub-cards">
+          <button class="hub-card" data-sub="night"><span class="hub-icon">🌙</span><span class="hub-name">夜の儀式</span><span class="hub-desc">鉄のカーテンの向こう側へ</span><span class="hub-badge" id="ritual-hub-streak">🔥 0日連続</span></button>
+          <button class="hub-card" data-sub="sidebyside"><span class="hub-icon">👧</span><span class="hub-name">横並び対話</span><span class="hub-desc">長女と横並びで心を開く</span></button>
         </div>
       </div>
 
-      <!-- Step 2: Good Things -->
-      <div id="ritual-step2" class="ritual-phase" style="display:none;">
-        <h2 class="screen-title">3つの良いこと</h2>
-        <p class="screen-subtitle">今日あった良いことを教えてください</p>
-        <div class="goodthings-inputs">
-          <input type="text" class="goodthing-input" id="ritual-gt-1" placeholder="小さな幸せでOK">
-          <input type="text" class="goodthing-input" id="ritual-gt-2" placeholder="誰かの笑顔、美味しいご飯...">
-          <input type="text" class="goodthing-input" id="ritual-gt-3" placeholder="空の色、子どもの寝顔...">
+      <!-- Night Ritual -->
+      <div id="sub-night" class="sub-view" style="display:none;">
+        <div id="ritual-entry">
+          <button class="back-btn sub-back" data-hub="ritual-hub">← 儀式メニュー</button>
+          <h2 class="screen-title">🌙 夜の儀式</h2><p class="screen-subtitle">鉄のカーテンの向こう側へ</p>
+          <div class="ritual-streak-display"><span class="streak-flame">🔥</span><span class="streak-count" id="ritual-streak-display">0</span><span class="streak-label">日連続</span></div>
+          <button class="btn btn-warm btn-lg" id="ritual-begin-btn">儀式を始める</button>
         </div>
-        <button class="btn btn-orchid btn-lg" id="ritual-step2-next">次へ</button>
+        <div id="ritual-step1" class="ritual-warm" style="display:none;"><div class="ritual-prepare"><p class="ritual-date" id="ritual-date"></p><h2 class="ritual-message">今日も一日、<br>お疲れさまでした。</h2><p class="ritual-sub">これから、あなたの温室に入ります。</p><button class="btn btn-warm btn-lg" id="ritual-step1-next">始める</button></div></div>
+        <div id="ritual-step2" style="display:none;"><h2 class="screen-title">3つの良いこと</h2><p class="screen-subtitle">今日あった良いことを教えてください</p><div class="goodthings-inputs"><input type="text" class="goodthing-input" id="ritual-gt-1" placeholder="小さな幸せでOK"><input type="text" class="goodthing-input" id="ritual-gt-2" placeholder="誰かの笑顔、美味しいご飯..."><input type="text" class="goodthing-input" id="ritual-gt-3" placeholder="空の色、子どもの寝顔..."></div><button class="btn btn-orchid btn-lg" id="ritual-step2-next">次へ</button></div>
+        <div id="ritual-step3" class="session-phase" style="display:none;"><div class="session-minimal"><p class="immersion-guide">目を閉じて、<br>音に身を委ねてください。</p><span class="session-timer" id="ritual-session-timer">10:00</span></div><div class="session-controls"><button class="btn btn-ghost btn-sm" id="ritual-skip-immersion">次へ進む</button></div></div>
+        <div id="ritual-step4" style="display:none;"><div class="goodnight-container"><p class="goodnight-quote">Orchidよ、誇り高く咲け。</p><h2 class="goodnight-title">おやすみなさい。</h2><div class="ritual-streak-display"><span class="streak-flame">🔥</span><span class="streak-count" id="ritual-final-streak">0</span><span class="streak-label">日連続</span></div><button class="btn btn-warm btn-lg" id="ritual-goodnight-btn">おやすみ</button></div></div>
       </div>
 
-      <!-- Step 3: Immersion -->
-      <div id="ritual-step3" class="ritual-phase session-phase" style="display:none;">
-        <div class="session-minimal">
-          <p class="immersion-guide">目を閉じて、<br>音に身を委ねてください。</p>
-          <span class="session-timer" id="ritual-session-timer">10:00</span>
-        </div>
-        <div class="session-controls" id="ritual-controls">
-          <button class="btn btn-ghost btn-sm" id="ritual-skip-immersion">次へ進む</button>
-        </div>
-      </div>
-
-      <!-- Step 4: Goodnight -->
-      <div id="ritual-step4" class="ritual-phase" style="display:none;">
-        <div class="goodnight-container">
-          <p class="goodnight-quote">Orchidよ、誇り高く咲け。</p>
-          <h2 class="goodnight-title">おやすみなさい。</h2>
-          <div class="ritual-streak-display">
-            <span class="streak-flame">🔥</span>
-            <span class="streak-count" id="ritual-final-streak">0</span>
-            <span class="streak-label">日連続</span>
+      <!-- Side-by-Side -->
+      <div id="sub-sidebyside" class="sub-view" style="display:none;">
+        <button class="back-btn sub-back" data-hub="ritual-hub">← 儀式メニュー</button>
+        <h2 class="screen-title">👧 横並び対話</h2>
+        <p class="screen-subtitle">面と向かわず、横に並んで心を開く</p>
+        <div id="sbs-setup">
+          <label class="assess-label">対話のきっかけカード</label>
+          <div class="sbs-card" id="sbs-question-card">
+            <p class="sbs-question" id="sbs-question">カードをタップして質問を表示</p>
           </div>
-          <button class="btn btn-warm btn-lg" id="ritual-goodnight-btn">おやすみ</button>
+          <button class="btn btn-ghost btn-sm" id="sbs-shuffle-btn">🔄 別の質問</button>
+          <label class="assess-label" style="margin-top:16px;">時間</label>
+          <div class="option-group" data-field="sbs-time">
+            <button class="option-btn" data-value="10">10分</button>
+            <button class="option-btn selected" data-value="15">15分</button>
+            <button class="option-btn" data-value="20">20分</button>
+          </div>
+          <button class="btn btn-orchid btn-lg" id="sbs-start-btn">対話を始める</button>
+        </div>
+        <div id="sbs-session" class="session-phase" style="display:none;">
+          <div class="session-minimal">
+            <p class="sbs-session-question" id="sbs-session-question"></p>
+            <span class="session-timer" id="sbs-session-timer">15:00</span>
+          </div>
+          <div class="session-controls">
+            <button class="btn btn-ghost btn-sm" id="sbs-end-btn">終了する</button>
+          </div>
+        </div>
+        <div id="sbs-complete" style="display:none;">
+          <div class="complete-icon">💜</div><h2 class="complete-title">素敵な時間でした</h2><p class="complete-msg">横並びの対話は、高機能オーキッドの長女にとって最も安全な方法です。</p>
+          <button class="btn btn-orchid" data-sub-back="ritual-hub">戻る</button>
         </div>
       </div>
     </div>
@@ -358,26 +412,11 @@
 
   <!-- ==================== BOTTOM NAV ==================== -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-screen="home">
-      <span class="nav-icon">🏠</span>
-      <span class="nav-label">ホーム</span>
-    </button>
-    <button class="nav-btn" data-screen="recovery">
-      <span class="nav-icon">🌿</span>
-      <span class="nav-label">回復</span>
-    </button>
-    <button class="nav-btn" data-screen="dmn">
-      <span class="nav-icon">✨</span>
-      <span class="nav-label">DMN</span>
-    </button>
-    <button class="nav-btn" data-screen="sensory">
-      <span class="nav-icon">🎧</span>
-      <span class="nav-label">感覚</span>
-    </button>
-    <button class="nav-btn" data-screen="ritual">
-      <span class="nav-icon">🌙</span>
-      <span class="nav-label">儀式</span>
-    </button>
+    <button class="nav-btn active" data-screen="home"><span class="nav-icon">🏠</span><span class="nav-label">ホーム</span></button>
+    <button class="nav-btn" data-screen="recovery"><span class="nav-icon">🌿</span><span class="nav-label">回復</span></button>
+    <button class="nav-btn" data-screen="journal"><span class="nav-icon">📝</span><span class="nav-label">記録</span></button>
+    <button class="nav-btn" data-screen="practice"><span class="nav-icon">🔧</span><span class="nav-label">実践</span></button>
+    <button class="nav-btn" data-screen="ritual"><span class="nav-icon">🌙</span><span class="nav-label">儀式</span></button>
   </nav>
 
   <script src="app.js"></script>
