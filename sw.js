@@ -1,4 +1,4 @@
-const CACHE_NAME = 'orchid-os-v1';
+const CACHE_NAME = 'orchid-os-v3';
 const ASSETS = [
   './',
   './index.html',

@@ -3,8 +3,8 @@
   "short_name": "Orchid OS",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0d0f1a",
-  "theme_color": "#0d0f1a",
+  "background_color": "#1a1225",
+  "theme_color": "#1a1225",
   "orientation": "portrait",
   "icons": [
     {
